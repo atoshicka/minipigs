@@ -1,0 +1,258 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { GameState } from "../types/game.types";
+import type { PigInstanceData } from "../types/pig.types";
+import { Pig } from "../models/Pig";
+import { generateId } from "../utils/id";
+import { getEmptyCells, getRandomCells } from "../utils/grid";
+import { START_CURRENCY, SPAWN_SPEED_UPGRADE, SPAWN_INTERVAL_MS, 
+BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER, 
+DOUBLE_PIG_CHANGE_PER_LEVEL,
+DOUBLE_PIG_UPGRADE_BASE_COST,
+DOUBLE_PIG_UPGRADE_COST_MULTIPLIER} from "../config/gameConfig";
+import { PIG_LEVELS } from "../config/pigsConfig";
+
+interface GameActions {
+  spawnPig: () => void;
+  collectIncome: () => void;
+  mergePigs: (instanceIdA: string, instanceIdB: string) => void;
+  movePig: (instanceId: string, targetCellId: string) => void;
+  buySpawnSpeedUpgrade: () => void;
+  getUpgradeCost: () => number | null;
+  getSpawnIntervalMs: () => number;
+  buyBestPigUpgrade: () => void;
+  getBestPigUpgradeCost: () => number | null;
+  getSpawnPigLevel: () => number;
+  buyDoublePigUpgrade: () => void;
+  getDoublePigUpgradeCost: () => number | null;
+  getDoublePigChange: () => number;
+}
+
+type GameStore = GameState & GameActions;
+
+export const useGameStore = create<GameStore>()(
+  persist(
+    (set, get) => ({
+      currency: START_CURRENCY,
+      board: [],
+      catalog: {},
+      upgrades: {
+        fastPig: {
+            purchasedLevels: 0,
+        },
+        bestPig: {
+            purchasedLevels: 0,
+        },
+        doublePig: {
+            purchasedLevels: 0,
+        },
+      },
+      lastSpawnAt: Date.now(),
+
+      spawnPig: () => {
+        const { board, catalog } = get();
+
+        const emptyCells = getEmptyCells(board);
+
+        const spawnLevel = get().getSpawnPigLevel();
+        const doubleChange = get().getDoublePigChange();
+
+        const shouldSpawnTwo = Math.random() < doubleChange && emptyCells.length >= 2;
+        const pigsToSpawnCount = shouldSpawnTwo ? 2 : 1;
+        const targetCells = getRandomCells(emptyCells, pigsToSpawnCount);
+
+        const newPigs: PigInstanceData[] = targetCells.map((cell) => ({
+            instanceId: generateId(),
+            level: spawnLevel,
+            cellId: cell.id,
+            lastIncomeAt: Date.now(), 
+        }));
+
+        set({
+          board: [...board, ...newPigs],
+          catalog: { ...catalog, [spawnLevel]: true },
+          lastSpawnAt: Date.now(),
+        });
+      },
+
+      collectIncome: () => {
+        const { board, currency } = get();
+        const now = Date.now();
+        let earned = 0;
+
+        const updatedBoard = board.map((pigData) => {
+          const pig = new Pig(pigData);
+          const interval = pig.getIncomeIntervalMs();
+
+          if (now - pigData.lastIncomeAt >= interval) {
+            earned += pig.getIncomeAmount();
+            return { ...pigData, lastIncomeAt: now };
+          }
+          return pigData;
+        });
+
+        if (earned === 0) return;
+
+        set({
+          board: updatedBoard,
+          currency: currency + earned,
+        });
+      },
+
+      mergePigs: (instanceIdA, instanceIdB) => {
+        const { board, catalog } = get();
+
+        const dataA = board.find((p) => p.instanceId === instanceIdA);
+        const dataB = board.find((p) => p.instanceId === instanceIdB);
+
+        if (!dataA || !dataB) return;
+
+        const pigA = new Pig(dataA);
+        const pigB = new Pig(dataB);
+
+        if (!pigA.canMergeWith(pigB)) return;
+
+        const newLevel = pigA.getNextLevel();
+
+        const mergedPig: PigInstanceData = {
+          instanceId: generateId(),
+          level: newLevel,
+          cellId: dataB.cellId,
+          lastIncomeAt: Date.now(),
+        };
+
+        const boardWithoutOldPigs = board.filter(
+          (p) => p.instanceId !== instanceIdA && p.instanceId !== instanceIdB
+        );
+
+        set({
+          board: [...boardWithoutOldPigs, mergedPig],
+          catalog: { ...catalog, [newLevel]: true },
+        });
+      },
+
+      movePig: (instanceId, targetCellId) => {
+        const { board } = get();
+
+        const updatedBoard = board.map((pigData) => {
+          if (pigData.instanceId === instanceId) {
+            return { ...pigData, cellId: targetCellId };
+          }
+          return pigData;
+        });
+
+        set({ board: updatedBoard });
+      },
+
+      getSpawnIntervalMs: () => {
+        const { purchasedLevels } = get().upgrades.fastPig;
+        const reduction = purchasedLevels * SPAWN_SPEED_UPGRADE.intervalReductionMs;
+        return Math.max(SPAWN_INTERVAL_MS - reduction, 500);
+      },
+
+      getUpgradeCost: () => {
+        const { purchasedLevels } = get().upgrades.fastPig;
+        if (purchasedLevels >= SPAWN_SPEED_UPGRADE.maxLevel) return null;
+
+        const cost =
+          SPAWN_SPEED_UPGRADE.baseCost *
+          Math.pow(SPAWN_SPEED_UPGRADE.costMultiplier, purchasedLevels);
+        return Math.floor(cost);
+      },
+
+      buySpawnSpeedUpgrade: () => {
+        const { currency, upgrades } = get();
+        const cost = get().getUpgradeCost();
+
+        if (cost === null || currency < cost) return;
+
+        set({
+          currency: currency - cost,
+          upgrades: {
+            ...upgrades,
+            fastPig: {
+                purchasedLevels: upgrades.fastPig.purchasedLevels + 1,
+            },
+          },
+        });
+      },
+
+      getSpawnPigLevel: () => {
+        const { purchasedLevels } = get().upgrades.bestPig;
+        const level = 1 + purchasedLevels;
+        return Math.min(level, PIG_LEVELS.length);
+      },
+
+      getBestPigUpgradeCost: () => {
+        const { purchasedLevels } = get().upgrades.bestPig;
+        const maxPurchases = PIG_LEVELS.length - 1;
+        if (purchasedLevels >= maxPurchases) return null;
+
+        const cost = BEST_PIG_UPGRADE_BASE_COST * 
+        Math.pow(BEST__PIG__COST__MULTIPLIER, purchasedLevels);
+        return Math.floor(cost);
+      },
+
+      buyBestPigUpgrade: () => {
+        const { currency, upgrades, board, catalog } = get();
+        const cost = get().getBestPigUpgradeCost();
+        if (cost === null || currency < cost) return;
+
+        const newPurchasedLevels = upgrades.bestPig.purchasedLevels + 1;
+        const newSpawnLevel = Math.min(1 + newPurchasedLevels, PIG_LEVELS.length);
+
+        const updatedBoard = board.map((pigData) =>
+            pigData.level < newSpawnLevel
+            ? { ...pigData, level: newSpawnLevel }
+            : pigData
+        );
+
+        set({
+            currency: currency - cost,
+            board: updatedBoard,
+            catalog: { ...catalog, [newSpawnLevel]: true },
+            upgrades: {
+                ...upgrades,
+                bestPig: {
+                    purchasedLevels: upgrades.bestPig.purchasedLevels + 1,
+                },
+            },
+        });
+      },
+
+      getDoublePigChange: () => {
+        const { purchasedLevels } = get().upgrades.doublePig;
+        return purchasedLevels * DOUBLE_PIG_CHANGE_PER_LEVEL;
+      },
+
+      getDoublePigUpgradeCost: () => {
+          const { purchasedLevels } = get().upgrades.doublePig;
+          if (purchasedLevels >= DOUBLE_PIG_CHANGE_PER_LEVEL) return null;
+
+          const cost = DOUBLE_PIG_UPGRADE_BASE_COST * 
+          Math.pow(DOUBLE_PIG_UPGRADE_COST_MULTIPLIER, purchasedLevels);
+           return Math.floor(cost);
+      },
+
+      buyDoublePigUpgrade: () => {
+        const { currency, upgrades } = get();
+        const cost = get().getDoublePigUpgradeCost();
+        if (cost === null || currency < cost) return;
+
+        set({
+            currency: currency - cost,
+            upgrades: {
+                ...upgrades,
+                doublePig: {
+                    purchasedLevels: upgrades.doublePig.purchasedLevels + 1,
+                },
+            },
+        });
+      },
+    }),
+
+    {
+      name: "piggy-merge-save",
+    }
+  )
+);

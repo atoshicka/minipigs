@@ -1,0 +1,7 @@
+.grid {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}

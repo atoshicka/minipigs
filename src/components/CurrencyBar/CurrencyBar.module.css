@@ -1,0 +1,12 @@
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.icon {
+    font-size: 24px;
+}

@@ -1,0 +1,14 @@
+.cell {
+    aspect-ratio: 1 / 1;
+    background-color: #d9f2c4;
+    border: 3px solid #9bc97f;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.cellOver {
+    background-color: #b8e896;
+}
