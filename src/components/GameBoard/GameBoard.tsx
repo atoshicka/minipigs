@@ -36,9 +36,9 @@ export function GameBoard() {
             className={styles.grid}
             style={{ gridTemplateColumns: `repeat(${GRID_COLS}, 1fr)` }}
             >
-                {cells.map((cell) => {
+                {cells.map((cell, index) => {
                     const pigOnCell = board.find((pig) => pig.cellId === cell.id);
-                    return <Cell key={cell.id} cell={cell} pig={pigOnCell}/>
+                    return <Cell key={cell.id} cell={cell} pig={pigOnCell} index={index}/>
                 })}
             </div>
         </DndContext>

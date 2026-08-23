@@ -3,12 +3,19 @@ import styles from "./Shop.module.css";
 import { FastPigTab } from "./FastPigTab";
 import { BestPigTab } from "./BestPigTab";
 import { DoublePigTab } from "./DoublePigTab";
+import { SOUNDS } from "../../config/sounds";
+import { playSound } from "../../utils/sound";
 
 type ShopTab = 'fastPig' | 'bestPig' | 'doublePig';
 
 export function Shop() {
   
     const [activeTab, setActiveTab] = useState<ShopTab>('fastPig');
+
+    function handleTabCLick(tab: ShopTab) {
+        playSound(SOUNDS.click);
+        setActiveTab(tab);
+    }
 
   return (
     <div className={styles.shop}>
@@ -17,21 +24,21 @@ export function Shop() {
         <div className={styles.tabs}>
             <button
             className={`${styles.tabButton} ${activeTab === 'fastPig' ? styles.tabButtonActive : ''}`}
-            onClick={() => setActiveTab('fastPig')}
+            onClick={() => handleTabCLick('fastPig')}
             >
                 Быстрая свинка
             </button>
 
             <button
             className={`${styles.tabButton} ${activeTab === 'bestPig' ? styles.tabButtonActive : ''}`}
-            onClick={() => setActiveTab('bestPig')}
+            onClick={() => handleTabCLick('bestPig')}
             >
                 Лучшая свинка
             </button>
 
             <button
             className={`${styles.tabButton} ${activeTab === 'doublePig' ? styles.tabButtonActive : ''}`}
-            onClick={() => setActiveTab('doublePig')}
+            onClick={() => handleTabCLick('doublePig')}
             >
                 Двойная свинка
             </button>

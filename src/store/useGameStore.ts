@@ -9,21 +9,22 @@ import { START_CURRENCY, SPAWN_SPEED_UPGRADE, SPAWN_INTERVAL_MS,
 BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER, 
 DOUBLE_PIG_CHANGE_PER_LEVEL,
 DOUBLE_PIG_UPGRADE_BASE_COST,
-DOUBLE_PIG_UPGRADE_COST_MULTIPLIER} from "../config/gameConfig";
+DOUBLE_PIG_UPGRADE_COST_MULTIPLIER,
+DOUBLE_PIG_MAX_LEVEL} from "../config/gameConfig";
 import { PIG_LEVELS } from "../config/pigsConfig";
 
 interface GameActions {
   spawnPig: () => void;
   collectIncome: () => void;
-  mergePigs: (instanceIdA: string, instanceIdB: string) => void;
+  mergePigs: (instanceIdA: string, instanceIdB: string) => boolean;
   movePig: (instanceId: string, targetCellId: string) => void;
-  buySpawnSpeedUpgrade: () => void;
+  buySpawnSpeedUpgrade: () => boolean;
   getUpgradeCost: () => number | null;
   getSpawnIntervalMs: () => number;
-  buyBestPigUpgrade: () => void;
+  buyBestPigUpgrade: () => boolean;
   getBestPigUpgradeCost: () => number | null;
   getSpawnPigLevel: () => number;
-  buyDoublePigUpgrade: () => void;
+  buyDoublePigUpgrade: () => boolean;
   getDoublePigUpgradeCost: () => number | null;
   getDoublePigChange: () => number;
 }
@@ -105,12 +106,12 @@ export const useGameStore = create<GameStore>()(
         const dataA = board.find((p) => p.instanceId === instanceIdA);
         const dataB = board.find((p) => p.instanceId === instanceIdB);
 
-        if (!dataA || !dataB) return;
+        if (!dataA || !dataB) return false;
 
         const pigA = new Pig(dataA);
         const pigB = new Pig(dataB);
 
-        if (!pigA.canMergeWith(pigB)) return;
+        if (!pigA.canMergeWith(pigB)) return false;
 
         const newLevel = pigA.getNextLevel();
 
@@ -129,6 +130,7 @@ export const useGameStore = create<GameStore>()(
           board: [...boardWithoutOldPigs, mergedPig],
           catalog: { ...catalog, [newLevel]: true },
         });
+        return true;
       },
 
       movePig: (instanceId, targetCellId) => {
@@ -164,7 +166,7 @@ export const useGameStore = create<GameStore>()(
         const { currency, upgrades } = get();
         const cost = get().getUpgradeCost();
 
-        if (cost === null || currency < cost) return;
+        if (cost === null || currency < cost) return false;
 
         set({
           currency: currency - cost,
@@ -175,6 +177,7 @@ export const useGameStore = create<GameStore>()(
             },
           },
         });
+        return true;
       },
 
       getSpawnPigLevel: () => {
@@ -196,7 +199,7 @@ export const useGameStore = create<GameStore>()(
       buyBestPigUpgrade: () => {
         const { currency, upgrades, board, catalog } = get();
         const cost = get().getBestPigUpgradeCost();
-        if (cost === null || currency < cost) return;
+        if (cost === null || currency < cost) return false;
 
         const newPurchasedLevels = upgrades.bestPig.purchasedLevels + 1;
         const newSpawnLevel = Math.min(1 + newPurchasedLevels, PIG_LEVELS.length);
@@ -218,6 +221,7 @@ export const useGameStore = create<GameStore>()(
                 },
             },
         });
+        return true;
       },
 
       getDoublePigChange: () => {
@@ -227,7 +231,7 @@ export const useGameStore = create<GameStore>()(
 
       getDoublePigUpgradeCost: () => {
           const { purchasedLevels } = get().upgrades.doublePig;
-          if (purchasedLevels >= DOUBLE_PIG_CHANGE_PER_LEVEL) return null;
+          if (purchasedLevels >= DOUBLE_PIG_MAX_LEVEL) return null;
 
           const cost = DOUBLE_PIG_UPGRADE_BASE_COST * 
           Math.pow(DOUBLE_PIG_UPGRADE_COST_MULTIPLIER, purchasedLevels);
@@ -237,7 +241,7 @@ export const useGameStore = create<GameStore>()(
       buyDoublePigUpgrade: () => {
         const { currency, upgrades } = get();
         const cost = get().getDoublePigUpgradeCost();
-        if (cost === null || currency < cost) return;
+        if (cost === null || currency < cost) return false;
 
         set({
             currency: currency - cost,
@@ -248,6 +252,7 @@ export const useGameStore = create<GameStore>()(
                 },
             },
         });
+        return true;
       },
     }),
 

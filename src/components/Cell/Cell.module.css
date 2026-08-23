@@ -1,7 +1,5 @@
 .cell {
     aspect-ratio: 1 / 1;
-    background-color: #d9f2c4;
-    border: 3px solid #9bc97f;
     border-radius: 16px;
     display: flex;
     align-items: center;
@@ -11,4 +9,12 @@
 
 .cellOver {
     background-color: #b8e896;
+}
+
+.cellOdd {
+    background-color: #DEB997;
+}
+
+.cellEven {
+    background-color: #E3CBB5;
 }

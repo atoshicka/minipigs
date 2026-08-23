@@ -2,6 +2,7 @@ import { Pig } from "../../models/Pig";
 import { useDraggable } from "@dnd-kit/core";
 import type { PigInstanceData } from "../../types/pig.types";
 import { useEffect, useRef, useState } from "react";
+import { formatNumber } from "../../utils/formatNumber";
 
 import styles from './PigCard.module.css';
 
@@ -18,9 +19,7 @@ export function PigCard({ pig: pigData }: PigCardProps) {
     });
 
     const style = transform
-    ? {
-        transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
-    }
+    ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`, }
     : undefined;
 
     const [ floatKey, setFloatKey ] = useState<number | null>(null);
@@ -49,7 +48,7 @@ export function PigCard({ pig: pigData }: PigCardProps) {
                 className={styles.incomeFloat}
                 onAnimationEnd={() => setFloatKey(null)}
                 >
-                    +{pig.getIncomeAmount()}
+                    +{formatNumber(pig.getIncomeAmount())}
                 </span>
             )}
         </div>

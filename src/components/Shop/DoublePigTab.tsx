@@ -1,4 +1,7 @@
+import { SOUNDS } from "../../config/sounds";
 import { useGameStore } from "../../store/useGameStore";
+import { formatNumber } from "../../utils/formatNumber";
+import { playSound } from "../../utils/sound";
 
 import styles from './Shop.module.css';
 
@@ -17,6 +20,14 @@ export function DoublePigTab() {
     const currentChangePercent = Math.round(getDoublePigChange() * 100);
     const nextChangePercent = Math.min(currentChangePercent + 1, 50);
 
+    function handleBuyClick() {
+        playSound(SOUNDS.click);
+        const purchased = buyDoublePigUpgrade();
+        if (purchased) {
+            playSound(SOUNDS.purchase);
+        }
+    }
+
     return (
         <div className={styles.upgradeCard}>
             <span className={styles.upgradeName}>Двойная свинка</span>
@@ -32,10 +43,10 @@ export function DoublePigTab() {
                
                     <button 
                     className={styles.buyButton}
-                    onClick={buyDoublePigUpgrade}
+                    onClick={handleBuyClick}
                     disabled={isDisabled}
                     >
-                        {cost}
+                        {formatNumber(cost)}
                     </button>
                
                 </>

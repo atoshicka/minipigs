@@ -1,4 +1,7 @@
+import { SOUNDS } from "../../config/sounds";
 import { useGameStore } from "../../store/useGameStore";
+import { formatNumber } from "../../utils/formatNumber";
+import { playSound } from "../../utils/sound";
 
 import styles from './Shop.module.css';
 
@@ -16,6 +19,14 @@ export function FastPigTab() {
 
     const currentIntervalSec = getSpawnIntervalMs() / 1000;
     const nextIntervalSec = Math.max(getSpawnIntervalMs() - 100, 500) / 1000;
+
+    function handleBuyClick() {
+      playSound(SOUNDS.click);
+      const purchased = buyFastPigUpgrade();
+      if (purchased) {
+        playSound(SOUNDS.purchase);
+      }
+    }
 
     return (
     <div className={styles.shop}>
@@ -36,10 +47,10 @@ export function FastPigTab() {
 
             <button
               className={styles.buyButton}
-              onClick={buyFastPigUpgrade}
+              onClick={handleBuyClick}
               disabled={isDisabled}
             >
-                {cost} 
+                {formatNumber(cost)} 
             </button>
           </>
         )}

@@ -8,17 +8,20 @@ import styles from './Cell.module.css';
 interface CellProps {
     cell: CellType;
     pig?: PigInstanceData;
+    index?: number;
 }
 
-export function Cell({ cell, pig }: CellProps) {
+export function Cell({ cell, pig, index = 0 }: CellProps) {
     const { setNodeRef, isOver } = useDroppable({
         id: cell.id,
     });
 
+    const isEven = index % 2 === 0;
+
     return (
         <div 
         ref={setNodeRef}
-        className={`${styles.cell} ${isOver ? styles.cellOver : ''}`}
+        className={`${styles.cell} ${isEven ? styles.cellEven : styles.cellOdd} ${isOver ? styles.cellOver : ''}`}
         >
             {pig && <PigCard pig={pig}/>}
         </div>

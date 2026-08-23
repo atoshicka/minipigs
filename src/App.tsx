@@ -5,9 +5,11 @@ import { CurrencyBar } from "./components/CurrencyBar/CurrencyBar";
 import { GameBoard } from "./components/GameBoard/GameBoard";
 import { Shop } from "./components/Shop/Shop";
 import { PigDex } from "./components/PigDex/PigDex";
+import { useNewPigSound } from "./hooks/useNewPigSound";
 
 function App() {
   useGameLoop();
+  useNewPigSound();
 
   const board = useGameStore((state) => state.board);
   const spawnPig = useGameStore((state) => state.spawnPig);
