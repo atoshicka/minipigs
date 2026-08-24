@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useGameLoop } from "./hooks/useGameLoop";
 import { useNewPigSound } from "./hooks/useNewPigSound";
 import { useGameStore } from "./store/useGameStore";
-import { CurrencyBar } from "./components/CurrencyBar/CurrencyBar";
 import { GameBoard } from "./components/GameBoard/GameBoard";
 import { ShopModal } from "./components/Shop/ShopModal";
 import { PigDexModal } from "./components/PigDexGrid/PigDexModal";
@@ -10,6 +9,8 @@ import { playSound } from "./utils/sound";
 import { SOUNDS } from "./config/sounds";
 import catalog from '../public/assets/icon/catalog.png';
 import updates from '../public/assets/icon/updates.png';
+import { SettingsModal } from "./components/Settings/SettingsModal";
+import { TopBar } from "./components/TopBar/TopBar";
 
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 import './App.css';
@@ -24,6 +25,7 @@ function App() {
 
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [isDexOpen, setIsDexOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   useEffect(() => {
     if (hasInitialized.current) return;
@@ -46,7 +48,7 @@ function App() {
 
   return (
     <div>
-      <CurrencyBar />
+      <TopBar onOpenSettings={() => setIsSettingsOpen(true)} />
       <GameBoard />
 
       <button
@@ -65,6 +67,9 @@ function App() {
 
       {isShopOpen && <ShopModal onClose={() => setIsShopOpen(false)} />}
       {isDexOpen && <PigDexModal onClose={() => setIsDexOpen(false)} />}
+      {isSettingsOpen && (
+        <SettingsModal onClose={() => setIsSettingsOpen(false)} />
+      )}
     </div>
   );
 }

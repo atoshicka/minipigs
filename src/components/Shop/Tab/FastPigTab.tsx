@@ -1,9 +1,9 @@
-import { SOUNDS } from "../../config/sounds";
-import { useGameStore } from "../../store/useGameStore";
-import { formatNumber } from "../../utils/formatNumber";
-import { playSound } from "../../utils/sound";
-import { UpgradeRow } from "./UpgradeRow";
-import fastPig from '../../../public/assets/icon/fastPig.png';
+import { SOUNDS } from "../../../config/sounds";
+import { useGameStore } from "../../../store/useGameStore";
+import { formatNumber } from "../../../utils/formatNumber";
+import { playSound } from "../../../utils/sound";
+import { UpgradeRow } from "../UpgradeRow";
+import fastPig from '../../../../public/assets/icon/fastPig.png';
 
 export function FastPigTab() {
     const currency = useGameStore((state) => state.currency);

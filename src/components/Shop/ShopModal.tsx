@@ -1,7 +1,7 @@
-import { BestPigTab } from "./BestPigTab";
-import { DoublePigTab } from "./DoublePigTab";
-import { ElitePigTab } from "./ElitePigTab";
-import { FastPigTab } from "./FastPigTab";
+import { BestPigTab } from "./Tab/BestPigTab";
+import { DoublePigTab } from "./Tab/DoublePigTab";
+import { ElitePigTab } from "./Tab/ElitePigTab";
+import { FastPigTab } from "./Tab/FastPigTab";
 import { Modal } from "../Modal/Modal";
 
 import styles from './Shop.module.css';

@@ -23,7 +23,7 @@ export function Cell({ cell, pig, index = 0 }: CellProps) {
         ref={setNodeRef}
         className={`${styles.cell} ${isEven ? styles.cellEven : styles.cellOdd} ${isOver ? styles.cellOver : ''}`}
         >
-            {pig && <PigCard pig={pig}/>}
+            {pig && <PigCard pig={pig} key={pig.instanceId}/>}
         </div>
     )
 }

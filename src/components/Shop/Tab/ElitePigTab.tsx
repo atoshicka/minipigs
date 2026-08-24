@@ -1,9 +1,9 @@
-import { useGameStore } from "../../store/useGameStore";
-import { playSound } from "../../utils/sound";
-import { SOUNDS } from "../../config/sounds";
-import { formatNumber } from "../../utils/formatNumber";
-import { UpgradeRow } from "./UpgradeRow";
-import elitePig from '../../../public/assets/icon/elitePig.png';
+import { useGameStore } from "../../../store/useGameStore";
+import { playSound } from "../../../utils/sound";
+import { SOUNDS } from "../../../config/sounds";
+import { formatNumber } from "../../../utils/formatNumber";
+import { UpgradeRow } from "../UpgradeRow";
+import elitePig from '../../../../public/assets/icon/elitePig.png';
 
 export function ElitePigTab() {
     const currency = useGameStore((state) => state.currency);

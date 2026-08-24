@@ -39,6 +39,9 @@ interface GameActions {
   buyElitePigUpgrade: () => boolean;
   getElitePigUpgradeCost: () => number | null;
   getElitePigChange: () => number;
+
+  toggleSound: () => void;
+  resetGame: () => void;
 }
 
 type GameStore = GameState & GameActions;
@@ -64,6 +67,7 @@ export const useGameStore = create<GameStore>()(
         },
       },
       lastSpawnAt: Date.now(),
+      soundEnabled: true,
 
       spawnPig: () => {
         const { board, catalog } = get();
@@ -311,6 +315,15 @@ export const useGameStore = create<GameStore>()(
           },
         });
         return true;
+      },
+
+      toggleSound: () => {
+        set({ soundEnabled: !get().soundEnabled });
+      },
+
+      resetGame: () => {
+        localStorage.removeItem('piggy-merge-save');
+        window.location.reload();
       },
     }),
 

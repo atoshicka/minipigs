@@ -33,4 +33,5 @@ export interface GameState {
     catalog: Record<number, boolean>; // уровень свинки и значение открыта ли она у игрока
     upgrades: UpgradeState; // прогресс по всем апгрейдам магазина
     lastSpawnAt: number; // время последнего спавна новой свинки
+    soundEnabled: boolean; // звук в игре
 }

@@ -1,9 +1,9 @@
-import { SOUNDS } from "../../config/sounds";
-import { useGameStore } from "../../store/useGameStore";
-import { formatNumber } from "../../utils/formatNumber";
-import { playSound } from "../../utils/sound";
-import { UpgradeRow } from "./UpgradeRow";
-import doublePig from '../../../public/assets/icon/doublePig.png';
+import { SOUNDS } from "../../../config/sounds";
+import { useGameStore } from "../../../store/useGameStore";
+import { formatNumber } from "../../../utils/formatNumber";
+import { playSound } from "../../../utils/sound";
+import { UpgradeRow } from "../UpgradeRow";
+import doublePig from '../../../../public/assets/icon/doublePig.png';
 
 export function DoublePigTab() {
     const currency = useGameStore((state) => state.currency);

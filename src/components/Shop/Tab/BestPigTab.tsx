@@ -1,10 +1,10 @@
-import { useGameStore } from "../../store/useGameStore";
-import { PIG_LEVELS } from "../../config/pigsConfig";
-import { formatNumber } from "../../utils/formatNumber";
-import { playSound } from "../../utils/sound";
-import { SOUNDS } from "../../config/sounds";
-import { UpgradeRow } from "./UpgradeRow";
-import bestPig from '../../../public/assets/icon/bestPig.png';
+import { useGameStore } from "../../../store/useGameStore";
+import { PIG_LEVELS } from "../../../config/pigsConfig";
+import { formatNumber } from "../../../utils/formatNumber";
+import { playSound } from "../../../utils/sound";
+import { SOUNDS } from "../../../config/sounds";
+import { UpgradeRow } from "../UpgradeRow";
+import bestPig from '../../../../public/assets/icon/bestPig.png';
 
 export function BestPigTab() {
     const currency = useGameStore((state) => state.currency);
