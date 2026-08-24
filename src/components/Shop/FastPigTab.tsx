@@ -3,6 +3,7 @@ import { useGameStore } from "../../store/useGameStore";
 import { formatNumber } from "../../utils/formatNumber";
 import { playSound } from "../../utils/sound";
 import { UpgradeRow } from "./UpgradeRow";
+import fastPig from '../../../public/assets/icon/fastPig.png';
 
 export function FastPigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -25,7 +26,7 @@ export function FastPigTab() {
 
     return (
     <UpgradeRow
-      icon="⚡"
+      icon={fastPig}
       name="Быстрая свинка"
       descriptionText="Свинка появляется на 0.1с быстрее"
       progressText={`${purchasedLevels} / 40`}

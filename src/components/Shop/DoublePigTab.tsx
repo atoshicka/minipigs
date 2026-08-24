@@ -3,6 +3,7 @@ import { useGameStore } from "../../store/useGameStore";
 import { formatNumber } from "../../utils/formatNumber";
 import { playSound } from "../../utils/sound";
 import { UpgradeRow } from "./UpgradeRow";
+import doublePig from '../../../public/assets/icon/doublePig.png';
 
 export function DoublePigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -25,7 +26,7 @@ export function DoublePigTab() {
 
     return (
         <UpgradeRow
-        icon="🐷🐷"
+        icon={doublePig}
         name="Двойная свинка"
         descriptionText="+1% к шансу, что появятся 2 свинки сразу"
         progressText={`${purchasedLevels} / 50`}

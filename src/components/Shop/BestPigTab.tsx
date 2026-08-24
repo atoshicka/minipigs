@@ -4,6 +4,7 @@ import { formatNumber } from "../../utils/formatNumber";
 import { playSound } from "../../utils/sound";
 import { SOUNDS } from "../../config/sounds";
 import { UpgradeRow } from "./UpgradeRow";
+import bestPig from '../../../public/assets/icon/bestPig.png';
 
 export function BestPigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -28,7 +29,7 @@ export function BestPigTab() {
 
     return (
         <UpgradeRow
-        icon="⭐"
+        icon={bestPig}
         name="Лучшая свинка"
         descriptionText="Свинки появляются на один уровень выше"
         progressText={`${purchasedLevels} / ${maxPurchases}`}

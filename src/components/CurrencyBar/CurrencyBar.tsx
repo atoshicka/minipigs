@@ -1,5 +1,7 @@
 import { useGameStore } from "../../store/useGameStore";
 import { formatNumber } from "../../utils/formatNumber";
+import money from '../../../public/assets/icon/money.png';
+
 import styles from './CurrencyBar.module.css';
 
 export function CurrencyBar() {
@@ -7,8 +9,10 @@ export function CurrencyBar() {
 
     return (
         <div className={styles.bar}>
-            <span className={styles.icon}>монеток</span>
-            <span className={styles.amount}>{formatNumber(currency)}</span>
+            <img src={money} alt="деньги" className={styles.barCurrency} />
+            <div className={styles.barMoney}>
+                <span className={styles.barAmount}>{formatNumber(currency)}</span>
+            </div>
         </div>
     );
 }

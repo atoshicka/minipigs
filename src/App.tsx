@@ -8,7 +8,11 @@ import { ShopModal } from "./components/Shop/ShopModal";
 import { PigDexModal } from "./components/PigDexGrid/PigDexModal";
 import { playSound } from "./utils/sound";
 import { SOUNDS } from "./config/sounds";
+import catalog from '../public/assets/icon/catalog.png';
+import updates from '../public/assets/icon/updates.png';
+
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
+import './App.css';
 
 function App() {
   useGameLoop();
@@ -49,14 +53,14 @@ function App() {
         className={`${floatingStyles.button} ${floatingStyles.shopButton}`}
         onClick={handleOpenShop}
       >
-        🛒
+        <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
       </button>
 
       <button
         className={`${floatingStyles.button} ${floatingStyles.dexButton}`}
         onClick={handleOpenDex}
       >
-        📖
+        <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
       </button>
 
       {isShopOpen && <ShopModal onClose={() => setIsShopOpen(false)} />}
