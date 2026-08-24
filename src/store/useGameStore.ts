@@ -10,7 +10,12 @@ BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER,
 DOUBLE_PIG_CHANGE_PER_LEVEL,
 DOUBLE_PIG_UPGRADE_BASE_COST,
 DOUBLE_PIG_UPGRADE_COST_MULTIPLIER,
-DOUBLE_PIG_MAX_LEVEL} from "../config/gameConfig";
+DOUBLE_PIG_MAX_LEVEL,
+ELITE_PIG_UPGRADE_BASE_COST,
+ELITE_PIG_UPGRADE_COST_MULTIPLIER,
+ELITE_PIG_MAX_LEVEL,
+ELITE_PIG_CHANGE_PER_LEVEL,
+} from "../config/gameConfig";
 import { PIG_LEVELS } from "../config/pigsConfig";
 
 interface GameActions {
@@ -18,15 +23,22 @@ interface GameActions {
   collectIncome: () => void;
   mergePigs: (instanceIdA: string, instanceIdB: string) => boolean;
   movePig: (instanceId: string, targetCellId: string) => void;
+
   buySpawnSpeedUpgrade: () => boolean;
   getUpgradeCost: () => number | null;
   getSpawnIntervalMs: () => number;
+
   buyBestPigUpgrade: () => boolean;
   getBestPigUpgradeCost: () => number | null;
   getSpawnPigLevel: () => number;
+
   buyDoublePigUpgrade: () => boolean;
   getDoublePigUpgradeCost: () => number | null;
   getDoublePigChange: () => number;
+
+  buyElitePigUpgrade: () => boolean;
+  getElitePigUpgradeCost: () => number | null;
+  getElitePigChange: () => number;
 }
 
 type GameStore = GameState & GameActions;
@@ -47,6 +59,9 @@ export const useGameStore = create<GameStore>()(
         doublePig: {
             purchasedLevels: 0,
         },
+        elitePig: {
+          purchasedLevels: 0,
+        },
       },
       lastSpawnAt: Date.now(),
 
@@ -54,24 +69,38 @@ export const useGameStore = create<GameStore>()(
         const { board, catalog } = get();
 
         const emptyCells = getEmptyCells(board);
+        if (emptyCells.length === 0) return;
 
         const spawnLevel = get().getSpawnPigLevel();
         const doubleChange = get().getDoublePigChange();
+        const eliteChange = get().getElitePigChange();
 
         const shouldSpawnTwo = Math.random() < doubleChange && emptyCells.length >= 2;
         const pigsToSpawnCount = shouldSpawnTwo ? 2 : 1;
         const targetCells = getRandomCells(emptyCells, pigsToSpawnCount);
 
-        const newPigs: PigInstanceData[] = targetCells.map((cell) => ({
+        const newPigs: PigInstanceData[] = targetCells.map((cell) => {
+          const isElite = Math.random() < eliteChange;
+          const level = isElite
+          ? Math.min(spawnLevel + 1, PIG_LEVELS.length)
+          : spawnLevel;
+
+          return {
             instanceId: generateId(),
-            level: spawnLevel,
+            level,
             cellId: cell.id,
             lastIncomeAt: Date.now(), 
-        }));
+          };
+        });
+
+        const catalogUpgrade: Record<number, boolean> = {...catalog};
+        newPigs.forEach((pig) => {
+          catalogUpgrade[pig.level] = true;
+        });
 
         set({
           board: [...board, ...newPigs],
-          catalog: { ...catalog, [spawnLevel]: true },
+          catalog: catalogUpgrade,
           lastSpawnAt: Date.now(),
         });
       },
@@ -251,6 +280,35 @@ export const useGameStore = create<GameStore>()(
                     purchasedLevels: upgrades.doublePig.purchasedLevels + 1,
                 },
             },
+        });
+        return true;
+      },
+
+      getElitePigChange: () => {
+        const { purchasedLevels } = get().upgrades.elitePig;
+        return purchasedLevels * ELITE_PIG_CHANGE_PER_LEVEL;
+      },
+
+      getElitePigUpgradeCost: () => {
+        const { purchasedLevels } = get().upgrades.elitePig;
+        if (purchasedLevels >= ELITE_PIG_MAX_LEVEL) return null;
+
+        const cost = ELITE_PIG_UPGRADE_BASE_COST *
+        Math.pow(ELITE_PIG_UPGRADE_COST_MULTIPLIER, purchasedLevels);
+        return Math.floor(cost);
+      },
+
+      buyElitePigUpgrade: () => {
+        const { currency, upgrades } = get();
+        const cost = get().getElitePigUpgradeCost();
+        if (cost === null || currency < cost) return false;
+
+        set({
+          currency: currency - cost,
+          upgrades: {
+            ...upgrades,
+            elitePig: { purchasedLevels: upgrades.elitePig.purchasedLevels + 1 },
+          },
         });
         return true;
       },

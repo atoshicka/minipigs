@@ -11,6 +11,7 @@ export function useNewPigSound() {
         const currentCount = Object.keys(catalog).length;
         if (currentCount > prevDiscoveredCountRef.current) {
             playSound(SOUNDS.newPig);
+            playSound(SOUNDS.newPigOpen, 0.2);
         }
 
         prevDiscoveredCountRef.current = currentCount;

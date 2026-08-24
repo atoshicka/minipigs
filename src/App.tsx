@@ -1,11 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGameLoop } from "./hooks/useGameLoop";
+import { useNewPigSound } from "./hooks/useNewPigSound";
 import { useGameStore } from "./store/useGameStore";
 import { CurrencyBar } from "./components/CurrencyBar/CurrencyBar";
 import { GameBoard } from "./components/GameBoard/GameBoard";
-import { Shop } from "./components/Shop/Shop";
-import { PigDex } from "./components/PigDex/PigDex";
-import { useNewPigSound } from "./hooks/useNewPigSound";
+import { ShopModal } from "./components/Shop/ShopModal";
+import { PigDexModal } from "./components/PigDexGrid/PigDexModal";
+import { playSound } from "./utils/sound";
+import { SOUNDS } from "./config/sounds";
+import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 
 function App() {
   useGameLoop();
@@ -13,8 +16,10 @@ function App() {
 
   const board = useGameStore((state) => state.board);
   const spawnPig = useGameStore((state) => state.spawnPig);
-
   const hasInitialized = useRef(false);
+
+  const [isShopOpen, setIsShopOpen] = useState(false);
+  const [isDexOpen, setIsDexOpen] = useState(false);
 
   useEffect(() => {
     if (hasInitialized.current) return;
@@ -25,14 +30,39 @@ function App() {
     }
   }, [board.length, spawnPig]);
 
+  function handleOpenShop() {
+    playSound(SOUNDS.click);
+    setIsShopOpen(true);
+  }
+
+  function handleOpenDex() {
+    playSound(SOUNDS.click);
+    setIsDexOpen(true);
+  }
+
   return (
     <div>
-      <CurrencyBar/>
-      <GameBoard/>
-      <Shop/>
-      <PigDex/>
+      <CurrencyBar />
+      <GameBoard />
+
+      <button
+        className={`${floatingStyles.button} ${floatingStyles.shopButton}`}
+        onClick={handleOpenShop}
+      >
+        🛒
+      </button>
+
+      <button
+        className={`${floatingStyles.button} ${floatingStyles.dexButton}`}
+        onClick={handleOpenDex}
+      >
+        📖
+      </button>
+
+      {isShopOpen && <ShopModal onClose={() => setIsShopOpen(false)} />}
+      {isDexOpen && <PigDexModal onClose={() => setIsDexOpen(false)} />}
     </div>
   );
 }
 
-export default App
+export default App;

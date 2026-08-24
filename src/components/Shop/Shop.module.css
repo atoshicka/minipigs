@@ -1,79 +1,91 @@
-.shop {
-  padding: 0;
-}
-
-.title {
-  margin: 0 0 10px 4px;
-}
-
-.tabs {
+.rowsList {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.tabButton {
-  flex: 1;
-  padding: 8px;
-  font-size: 14px;
-  font-weight: bold;
-  background: #eeeeee;
-  border: 2px solid #cccccc;
-  border-radius: 10px;
-  cursor: pointer;
-  color: #888;
-}
-
-.tabButtonActive {
-  background: #ffe9b8;
-  border-color: #cc8b1a;
-  color: #333;
-}
-
-.upgradeCard {
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
   background: #fff8ec;
-  border: 3px solid #e8c98a;
+  border: 2px solid #e8c98a;
   border-radius: 16px;
-  padding: 16px;
 }
 
-.upgradeName {
+.rowIconWrap {
+  width: 52px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.rowIconImage {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #e8c98a;
+  padding: 4px;
+}
+
+.rowProgress {
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+}
+
+.rowInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowName {
   font-weight: bold;
-  font-size: 18px;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.description {
-  margin: 4px 0;
-  color: #555;
-}
-
-.progress {
-  margin: 4px 0 12px;
   font-size: 14px;
-  color: #888;
 }
 
-.maxedText {
-  color: #4caf50;
-  font-weight: bold;
+.rowDescription {
+  font-size: 12px;
+  color: #666;
 }
 
-.buyButton {
-  width: 100%;
-  padding: 10px;
-  font-size: 16px;
+.rowBuyButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
   font-weight: bold;
   background: #ffb84d;
-  border: 3px solid #cc8b1a;
-  border-radius: 12px;
+  border: 2px solid #cc8b1a;
+  border-radius: 10px;
   cursor: pointer;
   color: white;
 }
 
-.buyButton:disabled {
+.rowBuyButton:disabled {
   background: #cccccc;
   border-color: #999999;
   cursor: not-allowed;
+}
+
+.rowCoin {
+  font-size: 12px;
+}
+
+.rowMaxed {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: #4caf50;
+  padding: 8px 10px;
 }

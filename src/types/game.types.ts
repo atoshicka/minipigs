@@ -8,7 +8,7 @@ export interface Cell {
 
 // виды апгрейдов в магазине
 
-export type UpgradeType = 'fastPig' | 'bestPig' | 'doublePig';
+export type UpgradeType = 'fastPig' | 'bestPig' | 'doublePig' | 'elitePig';
 
 export interface UpgradeState {
     fastPig: {
@@ -20,6 +20,9 @@ export interface UpgradeState {
     doublePig: {
         purchasedLevels: number;
     };
+    elitePig: {
+        purchasedLevels: number;
+    }
 }
 
 // состояние игры

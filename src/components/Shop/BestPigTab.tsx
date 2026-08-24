@@ -1,10 +1,9 @@
 import { useGameStore } from "../../store/useGameStore";
 import { PIG_LEVELS } from "../../config/pigsConfig";
 import { formatNumber } from "../../utils/formatNumber";
-
-import styles from './Shop.module.css';
 import { playSound } from "../../utils/sound";
 import { SOUNDS } from "../../config/sounds";
+import { UpgradeRow } from "./UpgradeRow";
 
 export function BestPigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -28,26 +27,15 @@ export function BestPigTab() {
     }
 
     return (
-        <div className={styles.upgradeCard}>
-            <span className={styles.upgradeName}>Лучшая свинка</span>
-
-            {isMaxed ? (
-                <p className={styles.maxedText}>Максимальный уровень достигнут</p>
-            ) : (
-                <>
-                    <p className={styles.progress}>
-                        {purchasedLevels} / {maxPurchases}
-                    </p>
-
-                    <button
-                    className={styles.buyButton}
-                    onClick={handleBuyClick}
-                    disabled={isDisabled}
-                    >
-                        {formatNumber(cost)}
-                    </button>
-                </>
-            )}
-        </div>
+        <UpgradeRow
+        icon="⭐"
+        name="Лучшая свинка"
+        descriptionText="Свинки появляются на один уровень выше"
+        progressText={`${purchasedLevels} / ${maxPurchases}`}
+        costText={cost !== null ? formatNumber(cost) : ""}
+        isMaxed={isMaxed}
+        disabled={isDisabled}
+        onBuy={handleBuyClick}
+        />
     );
 }

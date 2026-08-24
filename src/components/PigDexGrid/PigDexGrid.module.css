@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.card {
+  position: relative;
+  background: #fff8ec;
+  border: 2px solid #e8c98a;
+  border-radius: 12px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.locked {
+  background: #ececec;
+  border-color: #c9c9c9;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.questionMark {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #aaaaaa;
+}
+
+.name {
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.level {
+  font-size: 9px;
+  color: #999;
+}
