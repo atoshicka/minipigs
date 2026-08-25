@@ -51,19 +51,21 @@ function App() {
       <TopBar onOpenSettings={() => setIsSettingsOpen(true)} />
       <GameBoard />
 
-      <button
-        className={`${floatingStyles.button} ${floatingStyles.shopButton}`}
-        onClick={handleOpenShop}
-      >
-        <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
-      </button>
+    <div className={floatingStyles.catalogBtn}>
+        <button
+          className={`${floatingStyles.button} ${floatingStyles.shopButton}`}
+          onClick={handleOpenShop}
+        >
+          <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
+        </button>
 
-      <button
-        className={`${floatingStyles.button} ${floatingStyles.dexButton}`}
-        onClick={handleOpenDex}
-      >
-        <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
-      </button>
+        <button
+          className={`${floatingStyles.button} ${floatingStyles.dexButton}`}
+          onClick={handleOpenDex}
+        >
+          <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
+        </button>
+    </div>
 
       {isShopOpen && <ShopModal onClose={() => setIsShopOpen(false)} />}
       {isDexOpen && <PigDexModal onClose={() => setIsDexOpen(false)} />}

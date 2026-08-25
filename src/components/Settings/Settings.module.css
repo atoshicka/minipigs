@@ -7,7 +7,7 @@
 
 .rowLabel {
   font-size: 15px;
-  font-weight: bold;
+  color: rgb(56, 56, 56);
 }
 
 .toggle {
@@ -22,7 +22,7 @@
 }
 
 .toggleOn {
-  background: #4caf50;
+  background: #ff6b6b;
 }
 
 .toggleKnob {
@@ -42,7 +42,7 @@
 
 .divider {
   height: 1px;
-  background: #eeeeee;
+  background: #664628;
   margin: 16px 0;
 }
 

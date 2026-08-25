@@ -19,15 +19,12 @@ export function PigDexGrid() {
             {isDiscovered ? (
               <>
                 <img src={pigConfig.image} alt={pigConfig.name} className={styles.image} />
-                <span className={styles.name}>{pigConfig.name}</span>
               </>
             ) : (
               <>
                 <span className={styles.questionMark}>?</span>
-                <span className={styles.name}>???</span>
               </>
             )}
-            <span className={styles.level}>Ур. {pigConfig.level}</span>
           </div>
         );
       })}

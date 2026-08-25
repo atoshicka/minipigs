@@ -12,15 +12,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   const toggleSound = useGameStore((state) => state.toggleSound);
   const resetGame = useGameStore((state) => state.resetGame);
 
-  // Отдельное подтверждение перед сбросом — чтобы случайный клик
-  // не стёр прогресс мгновенно. Первый клик показывает предупреждение,
-  // второй клик (уже по кнопке подтверждения) реально сбрасывает игру
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
     <Modal title="Настройки" onClose={onClose}>
       <div className={styles.row}>
-        <span className={styles.rowLabel}>🔊 Звук</span>
+        <span className={styles.rowLabel}>Звук</span>
         <button
           className={`${styles.toggle} ${soundEnabled ? styles.toggleOn : ""}`}
           onClick={toggleSound}

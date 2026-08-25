@@ -6,11 +6,11 @@
 
 .row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px;
-  background: #fff8ec;
-  border: 2px solid #e8c98a;
+  background: #E3CBB5;
+  border: 2px solid #664628;
   border-radius: 16px;
 }
 
@@ -27,16 +27,15 @@
   width: 48px;
   height: 48px;
   object-fit: contain;
-  background: white;
-  border-radius: 12px;
-  border: 2px solid #e8c98a;
+  background: #E3CBB5;
   padding: 4px;
 }
 
 .rowProgress {
   font-size: 10px;
-  color: #999;
+  color: black;
   text-align: center;
+  font-weight: 700;
 }
 
 .rowInfo {
@@ -44,7 +43,8 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 5px;
+  padding-top: 6px;
 }
 
 .rowName {

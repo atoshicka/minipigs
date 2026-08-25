@@ -17,7 +17,7 @@
   width: 100%;
   max-width: 380px;
   max-height: 75vh;
-  background: white;
+  background: #DEB997;
   border-radius: 24px 0 0 0;
   display: flex;
   flex-direction: column;
@@ -69,24 +69,26 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid #664628;
   flex-shrink: 0;
 }
 
 .panelTitle {
   font-size: 20px;
   margin: 0;
+  color: black;
 }
 
 .closeButton {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 10px;
   border: none;
-  background: #f0f0f0;
+  background: #912816;
   font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
-  color: #555;
+  color: white;
 }
 
 .panelBody {

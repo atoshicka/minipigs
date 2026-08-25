@@ -1,24 +1,24 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
 .card {
   position: relative;
-  background: #fff8ec;
-  border: 2px solid #e8c98a;
+  background: #E3CBB5;
+  border: 2px solid #664628;
   border-radius: 12px;
   padding: 8px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
 }
 
 .locked {
-  background: #ececec;
-  border-color: #c9c9c9;
+  background: #664628;
+  border-color: black;
 }
 
 .image {
@@ -35,16 +35,5 @@
   justify-content: center;
   font-size: 24px;
   font-weight: bold;
-  color: #aaaaaa;
-}
-
-.name {
-  font-size: 10px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.level {
-  font-size: 9px;
-  color: #999;
+  color: #E3CBB5;
 }

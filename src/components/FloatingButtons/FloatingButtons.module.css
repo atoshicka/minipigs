@@ -1,8 +1,15 @@
-.button {
+.catalogBtn {
   position: fixed;
   right: 20px;
+  bottom: 20px;
   display: flex;
-  align-items: flex-start;
+  gap: 20px;
+  z-index: 999;
+}
+
+.button {
+  display: flex;
+  align-items: center;
   justify-content: center;
   width: 80px;
   height: 80px;
@@ -13,20 +20,11 @@
   cursor: pointer;
   color: white;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  z-index: 999;
   padding: 0;
 }
 
 .buttonIcon {
-  width: 100%; 
+  width: 100%;
   height: 100%;
-  object-fit: contain; 
-}
-
-.shopButton {
-  bottom: 20px;
-}
-
-.dexButton {
-  bottom: 112px;
+  object-fit: contain;
 }
