@@ -3,4 +3,10 @@ body {
     font-family: 'Roboto', sans-serif;
     user-select: none;
     -webkit-user-select: none;
+    overflow-x: hidden;
+}
+
+html, body {
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
 }

@@ -11,13 +11,15 @@ import { GRID_COLS, TUTORIAL_CELL_A, TUTORIAL_CELL_B } from "../../config/gameCo
 import { Cell } from "../Cell/Cell";
 
 import styles from './GameBoard.module.css';
+import { useMemo } from "react";
 
 export function GameBoard() {
     const board = useGameStore((state) => state.board);
     const mergePigs = useGameStore((state) => state.mergePigs);
     const movePig = useGameStore((state) => state.movePig);
     const tutorialStep = useGameStore((state) => state.tutorialStep);
-    const cells = getAllCells();
+    
+    const cells = useMemo(() => getAllCells(), []);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {

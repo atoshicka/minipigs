@@ -11,6 +11,7 @@
     user-select: none;
     -webkit-user-select: none;
     animation-fill-mode: backwards;
+    will-change: transform, opacity;
 }
 
 .pigCard:active {
@@ -41,6 +42,12 @@
     pointer-events: none;
     animation: floatUp 1s ease-out forwards;
     z-index: 1;
+}
+
+.incomeFloatRich {
+  color: #FFD700;
+  font-size: 16px;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.8); 
 }
 
 .tutorialArrow {
@@ -98,5 +105,17 @@
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes richPulse {
+  0% {
+    filter: drop-shadow(0 0 0px gold);
+  }
+  40% {
+    filter: drop-shadow(0 0 12px gold);
+  }
+  100% {
+    filter: drop-shadow(0 0 0px gold);
   }
 }

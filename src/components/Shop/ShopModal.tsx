@@ -2,6 +2,7 @@ import { BestPigTab } from "./Tab/BestPigTab";
 import { DoublePigTab } from "./Tab/DoublePigTab";
 import { ElitePigTab } from "./Tab/ElitePigTab";
 import { FastPigTab } from "./Tab/FastPigTab";
+import { RichPigTab } from "./Tab/RichPigTab";
 import { Modal } from "../Modal/Modal";
 
 import styles from './Shop.module.css';
@@ -18,6 +19,7 @@ export function ShopModal({ onClose }: ShopModalProps) {
                 <BestPigTab/>
                 <DoublePigTab/>
                 <ElitePigTab/>
+                <RichPigTab/>
             </div>
         </Modal>
     )

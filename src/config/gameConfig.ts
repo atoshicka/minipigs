@@ -35,5 +35,10 @@ export const ELITE_PIG_UPGRADE_COST_MULTIPLIER = 3;
 export const ELITE_PIG_MAX_LEVEL = 75;
 export const ELITE_PIG_CHANGE_PER_LEVEL = 0.01;
 
+export const RICH_PIG_UPGRADE_BASE_COST = 2000000;
+export const RICH_PIG_UPGRADE_COST_MULTIPLIER = 2.5;
+export const RICH_PIG_MAX_LEVEL = 25;
+export const RICH_PIG_CHANCE_PER_LEVEL = 0.01;
+
 export const TUTORIAL_CELL_A = 'r2c1';
 export const TUTORIAL_CELL_B = 'r2c3';

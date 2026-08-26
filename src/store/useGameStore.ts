@@ -17,6 +17,10 @@ ELITE_PIG_MAX_LEVEL,
 ELITE_PIG_CHANGE_PER_LEVEL,
 TUTORIAL_CELL_A,
 TUTORIAL_CELL_B,
+RICH_PIG_UPGRADE_BASE_COST,
+RICH_PIG_UPGRADE_COST_MULTIPLIER,
+RICH_PIG_MAX_LEVEL,
+RICH_PIG_CHANCE_PER_LEVEL,
 } from "../config/gameConfig";
 import { PIG_LEVELS } from "../config/pigsConfig";
 
@@ -41,6 +45,10 @@ interface GameActions {
   buyElitePigUpgrade: () => boolean;
   getElitePigUpgradeCost: () => number | null;
   getElitePigChange: () => number;
+
+  buyRichPigUpgrade: () => boolean;
+  getRichPigUpgradeCost: () => number | null;
+  getRichPigChance: () => number;
 
   toggleSound: () => void;
   resetGame: () => void;
@@ -74,6 +82,9 @@ export const useGameStore = create<GameStore>()(
             purchasedLevels: 0,
         },
         elitePig: {
+          purchasedLevels: 0,
+        },
+        richPig: {
           purchasedLevels: 0,
         },
       },
@@ -126,6 +137,7 @@ export const useGameStore = create<GameStore>()(
       collectIncome: () => {
         const { board, currency } = get();
         const now = Date.now();
+        const richChance = get().getRichPigChance();
         let earned = 0;
 
         const updatedBoard = board.map((pigData) => {
@@ -133,8 +145,13 @@ export const useGameStore = create<GameStore>()(
           const interval = pig.getIncomeIntervalMs();
 
           if (now - pigData.lastIncomeAt >= interval) {
-            earned += pig.getIncomeAmount();
-            return { ...pigData, lastIncomeAt: now };
+            const isRich = richChance > 0 && Math.random() < richChance;
+            const baseAmount = pig.getIncomeAmount();
+            const amount = isRich ? baseAmount * 2 : baseAmount;
+
+            earned += amount;
+
+            return { ...pigData, lastIncomeAt: now, lastIncomeWasRich: isRich };
           }
           return pigData;
         });
@@ -329,6 +346,37 @@ export const useGameStore = create<GameStore>()(
             elitePig: { purchasedLevels: upgrades.elitePig.purchasedLevels + 1 },
           },
         });
+        return true;
+      },
+
+      getRichPigChance: () => {
+        const { purchasedLevels } = get().upgrades.richPig;
+        return purchasedLevels * RICH_PIG_CHANCE_PER_LEVEL;
+      },
+
+      getRichPigUpgradeCost: () => {
+        const { purchasedLevels } = get().upgrades.richPig;
+        if (purchasedLevels >= RICH_PIG_MAX_LEVEL) return null;
+
+        const cost =
+          RICH_PIG_UPGRADE_BASE_COST *
+          Math.pow(RICH_PIG_UPGRADE_COST_MULTIPLIER, purchasedLevels);
+        return Math.floor(cost);
+      },
+
+      buyRichPigUpgrade: () => {
+        const { currency, upgrades } = get();
+        const cost = get().getRichPigUpgradeCost();
+        if (cost === null || currency < cost) return false;
+
+        set({
+          currency: currency - cost,
+          upgrades: {
+            ...upgrades,
+            richPig: { purchasedLevels: upgrades.richPig.purchasedLevels + 1 },
+          },
+        });
+
         return true;
       },
 

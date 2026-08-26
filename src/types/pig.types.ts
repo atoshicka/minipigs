@@ -12,6 +12,7 @@ export interface PigInstanceData {
     level: number; 
     cellId: string; // id ячейки поля, в которой сейчас стоит свинка
     lastIncomeAt: number; // время последнего получения валюты
+    lastIncomeWasRich?: boolean;
 }
 
 export interface PigCatalogEntry {

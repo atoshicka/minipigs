@@ -17,13 +17,16 @@ import { SOUNDS } from "./config/sounds";
 import catalog from '../public/assets/icon/catalog.png';
 import updates from '../public/assets/icon/updates.png';
 import arrow from '../public/assets/icon/arrow.svg';
+import { usePreloadImages } from "./hooks/usePreloadImages";
 
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 import './App.css';
 
+
 function App() {
   useGameLoop();
   useNewPigSound();
+  usePreloadImages();
 
   const board = useGameStore((state) => state.board);
   const spawnPig = useGameStore((state) => state.spawnPig);

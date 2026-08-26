@@ -26,16 +26,19 @@ export function PigCard({ pig: pigData, cellIndex = 0, showTutorialArrow = false
     : undefined;
 
     const [ floatKey, setFloatKey ] = useState<number | null>(null);
+    const [wasRich, setWasRich] = useState(false);
     const prevIncomeAtRef = useRef(pigData.lastIncomeAt);
 
     useEffect(() => {
         if (pigData.lastIncomeAt !== prevIncomeAtRef.current) {
             prevIncomeAtRef.current = pigData.lastIncomeAt;
             setFloatKey(pigData.lastIncomeAt);
+            setWasRich(!!pigData.lastIncomeWasRich)
         }
-    }, [pigData.lastIncomeAt]);
+    }, [pigData.lastIncomeAt, pigData.lastIncomeWasRich]);
 
     const animationDelay = Math.min(cellIndex * 15, 200);
+    const displayedAmount = wasRich ? pig.getIncomeAmount() * 2 : pig.getIncomeAmount();
 
     return (
         <div
@@ -51,10 +54,10 @@ export function PigCard({ pig: pigData, cellIndex = 0, showTutorialArrow = false
             {floatKey !== null && (
                 <span
                 key={floatKey}
-                className={styles.incomeFloat}
+                className={`${styles.incomeFloat} ${wasRich ? styles.incomeFloatRich : ""}`}
                 onAnimationEnd={() => setFloatKey(null)}
                 >
-                    +{formatNumber(pig.getIncomeAmount())}
+                    +{formatNumber(displayedAmount)}
                 </span>
             )}
         </div>

@@ -29,6 +29,10 @@ export const PIG_LEVELS_DATA: PigLevelData[] = [
     { level: 19, name: "Свинка ангел", image: "/assets/pigs/pigAngel.png" },
     { level: 20, name: "Свинка мороженое", image: "/assets/pigs/iceCreamPig.png" },
     { level: 21, name: "Свинка тыква", image: "/assets/pigs/pumpkinPig.png" },
+    { level: 22, name: "Свинка снеговик", image: "/assets/pigs/pigSnowman.png" },
+    { level: 23, name: "Свинка вампир", image: "/assets/pigs/vampirePig.png" },
+    { level: 24, name: "Свинка мармелад", image: "/assets/pigs/pigMarmalade.png" },
+    { level: 25, name: "Королевская свинка", image: "/assets/pigs/pigKing.png" },
 ];
 
 export const PIG_LEVELS: PigLevelConfig[] = PIG_LEVELS_DATA.map((data) => ({
