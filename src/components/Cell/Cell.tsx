@@ -9,9 +9,10 @@ interface CellProps {
     cell: CellType;
     pig?: PigInstanceData;
     index?: number;
+    showTutorialArrow?: boolean;
 }
 
-export function Cell({ cell, pig, index = 0 }: CellProps) {
+export function Cell({ cell, pig, index = 0, showTutorialArrow = false }: CellProps) {
     const { setNodeRef, isOver } = useDroppable({
         id: cell.id,
     });
@@ -23,7 +24,7 @@ export function Cell({ cell, pig, index = 0 }: CellProps) {
         ref={setNodeRef}
         className={`${styles.cell} ${isEven ? styles.cellEven : styles.cellOdd} ${isOver ? styles.cellOver : ''}`}
         >
-            {pig && <PigCard pig={pig} key={pig.instanceId}/>}
+            {pig && <PigCard pig={pig} key={pig.instanceId} cellIndex={index} showTutorialArrow={showTutorialArrow}/>}
         </div>
     )
 }

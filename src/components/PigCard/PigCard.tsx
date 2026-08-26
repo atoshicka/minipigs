@@ -3,14 +3,17 @@ import { useDraggable } from "@dnd-kit/core";
 import type { PigInstanceData } from "../../types/pig.types";
 import { useEffect, useRef, useState } from "react";
 import { formatNumber } from "../../utils/formatNumber";
+import arrow from '../../../public/assets/icon/arrow.svg';
 
 import styles from './PigCard.module.css';
 
 interface PigCardProps {
     pig: PigInstanceData;
+    cellIndex?: number;
+    showTutorialArrow?: boolean;
 }
 
-export function PigCard({ pig: pigData }: PigCardProps) {
+export function PigCard({ pig: pigData, cellIndex = 0, showTutorialArrow = false }: PigCardProps) {
     const pig = new Pig(pigData);
 
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
@@ -32,14 +35,17 @@ export function PigCard({ pig: pigData }: PigCardProps) {
         }
     }, [pigData.lastIncomeAt]);
 
+    const animationDelay = Math.min(cellIndex * 15, 200);
+
     return (
         <div
         ref={setNodeRef}
-        style={style}
+        style={{ ...style, animationDelay: `${animationDelay}ms` }}
         className={`${styles.pigCard} ${isDragging ? styles.dragging : ''}`}
         {...attributes}
         {...listeners}
         >
+            {showTutorialArrow && <span className={styles.tutorialArrow}><img src={arrow} alt="" className={styles.arrow}/></span>}
             <img src={pig.image} alt={pig.name} className={styles.image} />
 
             {floatKey !== null && (

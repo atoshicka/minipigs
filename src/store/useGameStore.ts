@@ -15,6 +15,8 @@ ELITE_PIG_UPGRADE_BASE_COST,
 ELITE_PIG_UPGRADE_COST_MULTIPLIER,
 ELITE_PIG_MAX_LEVEL,
 ELITE_PIG_CHANGE_PER_LEVEL,
+TUTORIAL_CELL_A,
+TUTORIAL_CELL_B,
 } from "../config/gameConfig";
 import { PIG_LEVELS } from "../config/pigsConfig";
 
@@ -42,6 +44,15 @@ interface GameActions {
 
   toggleSound: () => void;
   resetGame: () => void;
+
+  startTutorialMerge: () => void;
+  continueToShopArrow: () => void;
+  onShopOpened: () => void;
+  onShopClosed: () => void;
+  continueToDexArrow: () => void;
+  onDexOpened: () => void;
+  onDexClosed: () => void;
+  finishTutorial: () => void;
 }
 
 type GameStore = GameState & GameActions;
@@ -68,8 +79,11 @@ export const useGameStore = create<GameStore>()(
       },
       lastSpawnAt: Date.now(),
       soundEnabled: true,
+      tutorialStep: 'welcome',
 
       spawnPig: () => {
+        if (get().tutorialStep !== 'finished') return;
+
         const { board, catalog } = get();
 
         const emptyCells = getEmptyCells(board);
@@ -134,7 +148,7 @@ export const useGameStore = create<GameStore>()(
       },
 
       mergePigs: (instanceIdA, instanceIdB) => {
-        const { board, catalog } = get();
+        const { board, catalog, tutorialStep } = get();
 
         const dataA = board.find((p) => p.instanceId === instanceIdA);
         const dataB = board.find((p) => p.instanceId === instanceIdB);
@@ -162,6 +176,7 @@ export const useGameStore = create<GameStore>()(
         set({
           board: [...boardWithoutOldPigs, mergedPig],
           catalog: { ...catalog, [newLevel]: true },
+          tutorialStep: tutorialStep === 'merge' ? 'shopIntro' : tutorialStep,
         });
         return true;
       },
@@ -324,6 +339,63 @@ export const useGameStore = create<GameStore>()(
       resetGame: () => {
         localStorage.removeItem('piggy-merge-save');
         window.location.reload();
+      },
+
+      startTutorialMerge: () => {
+        const { board, catalog } = get();
+
+        const pigA: PigInstanceData = {
+          instanceId: generateId(),
+          level: 1,
+          cellId: TUTORIAL_CELL_A,
+          lastIncomeAt: Date.now(),
+        };
+        const pigB: PigInstanceData = {
+          instanceId: generateId(),
+          level: 1,
+          cellId: TUTORIAL_CELL_B,
+          lastIncomeAt: Date.now(),
+        };
+
+        set({
+          board: [...board, pigA, pigB],
+          catalog: {...catalog, 1: true},
+          tutorialStep: 'merge',
+        });
+      },
+
+      finishTutorial: () => {
+        set({ tutorialStep: 'finished' });
+      },
+
+            continueToShopArrow: () => {
+        if (get().tutorialStep !== 'shopIntro') return;
+        set({ tutorialStep: 'shopArrow' });
+      },
+
+      onShopOpened: () => {
+        if (get().tutorialStep !== 'shopArrow') return;
+        set({ tutorialStep: 'waitShopClose' });
+      },
+
+      onShopClosed: () => {
+        if (get().tutorialStep !== 'waitShopClose') return;
+        set({ tutorialStep: 'dexIntro' });
+      },
+
+      continueToDexArrow: () => {
+        if (get().tutorialStep !== 'dexIntro') return;
+        set({ tutorialStep: 'dexArrow' });
+      },
+
+      onDexOpened: () => {
+        if (get().tutorialStep !== 'dexArrow') return;
+        set({ tutorialStep: 'waitDexClose' });
+      },
+
+      onDexClosed: () => {
+        if (get().tutorialStep !== 'waitDexClose') return;
+        set({ tutorialStep: 'final' });
       },
     }),
 

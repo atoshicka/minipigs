@@ -25,8 +25,20 @@ export interface UpgradeState {
     }
 }
 
-// состояние игры
+export type TutorialStep =
+  | 'welcome'
+  | 'merge'
+  | 'shopIntro'
+  | 'shopArrow'
+  | 'waitShopClose'
+  | 'dexIntro'
+  | 'dexArrow'
+  | 'waitDexClose'
+  | 'final'
+  | 'finished';
 
+  
+// состояние игры
 export interface GameState {
     currency: number; // текущее количество валюты у игрока
     board: PigInstanceData[]; // все свинки, которые сейчас лежат на поле
@@ -34,4 +46,5 @@ export interface GameState {
     upgrades: UpgradeState; // прогресс по всем апгрейдам магазина
     lastSpawnAt: number; // время последнего спавна новой свинки
     soundEnabled: boolean; // звук в игре
+    tutorialStep: TutorialStep; // туториал для новичков
 }

@@ -18,3 +18,9 @@
 .cellEven {
     background-color: #E3CBB5;
 }
+
+@media (max-width: 380px) {
+    .cell {
+        border-radius: 10px;
+    }
+}

@@ -13,7 +13,6 @@
   justify-content: center;
   width: 80px;
   height: 80px;
-  font-size: 22px;
   background: #A67A51;
   border: 3px solid #664628;
   border-radius: 20px;
@@ -27,4 +26,37 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.buttonWrap {
+  position: relative;
+}
+
+.buttonArrow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: buttonArrowBounce 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.arrow {
+  width: 25px;
+}
+
+@keyframes buttonArrowBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+@media (max-width: 380px) {
+  .button {
+    width: 60px;
+    height: 60px;
+  }
 }

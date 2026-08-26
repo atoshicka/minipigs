@@ -5,12 +5,18 @@ import { useGameStore } from "./store/useGameStore";
 import { GameBoard } from "./components/GameBoard/GameBoard";
 import { ShopModal } from "./components/Shop/ShopModal";
 import { PigDexModal } from "./components/PigDexGrid/PigDexModal";
+import { SettingsModal } from "./components/Settings/SettingsModal";
+import { TopBar } from "./components/TopBar/TopBar";
+import { TutorialWelcomeCard } from "./components/Tutorial/TutorialWelcomeCard";
+import { TutorialShopIntroCard } from "./components/Tutorial/TutorialShopIntroCard";
+import { TutorialDexIntroCard } from "./components/Tutorial/TutorialDexIntroCard";
+import { TutorialSuccessCard } from "./components/Tutorial/TutorialSuccessCard";
+import { TutorialMergeHint } from "./components/Tutorial/TutorialMergeHint";
 import { playSound } from "./utils/sound";
 import { SOUNDS } from "./config/sounds";
 import catalog from '../public/assets/icon/catalog.png';
 import updates from '../public/assets/icon/updates.png';
-import { SettingsModal } from "./components/Settings/SettingsModal";
-import { TopBar } from "./components/TopBar/TopBar";
+import arrow from '../public/assets/icon/arrow.svg';
 
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 import './App.css';
@@ -21,6 +27,11 @@ function App() {
 
   const board = useGameStore((state) => state.board);
   const spawnPig = useGameStore((state) => state.spawnPig);
+  const tutorialStep = useGameStore((state) => state.tutorialStep);
+  const onShopOpened = useGameStore((state) => state.onShopOpened);
+  const onShopClosed = useGameStore((state) => state.onShopClosed);
+  const onDexOpened = useGameStore((state) => state.onDexOpened);
+  const onDexClosed = useGameStore((state) => state.onDexClosed);
   const hasInitialized = useRef(false);
 
   const [isShopOpen, setIsShopOpen] = useState(false);
@@ -31,19 +42,31 @@ function App() {
     if (hasInitialized.current) return;
     hasInitialized.current = true;
 
-    if (board.length === 0) {
+    if (tutorialStep === "finished" && board.length === 0) {
       spawnPig();
     }
-  }, [board.length, spawnPig]);
+  }, [board.length, spawnPig, tutorialStep]);
 
   function handleOpenShop() {
     playSound(SOUNDS.click);
     setIsShopOpen(true);
+    onShopOpened();
+  }
+
+  function handleCloseShop() {
+    setIsShopOpen(false);
+    onShopClosed();
   }
 
   function handleOpenDex() {
     playSound(SOUNDS.click);
     setIsDexOpen(true);
+    onDexOpened();
+  }
+
+  function handleCloseDex() {
+    setIsDexOpen(false);
+    onDexClosed();
   }
 
   return (
@@ -51,27 +74,38 @@ function App() {
       <TopBar onOpenSettings={() => setIsSettingsOpen(true)} />
       <GameBoard />
 
-    <div className={floatingStyles.catalogBtn}>
-        <button
-          className={`${floatingStyles.button} ${floatingStyles.shopButton}`}
-          onClick={handleOpenShop}
-        >
-          <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
-        </button>
+      {tutorialStep === "merge" && <TutorialMergeHint />}
 
-        <button
-          className={`${floatingStyles.button} ${floatingStyles.dexButton}`}
-          onClick={handleOpenDex}
-        >
-          <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
-        </button>
-    </div>
+      <div className={floatingStyles.catalogBtn}>
+        <div className={floatingStyles.buttonWrap}>
+          {tutorialStep === "shopArrow" && (
+            <span className={floatingStyles.buttonArrow}><img src={arrow} alt="" className={floatingStyles.arrow}/></span>
+          )}
+          <button className={floatingStyles.button} onClick={handleOpenShop}>
+            <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
+          </button>
+        </div>
 
-      {isShopOpen && <ShopModal onClose={() => setIsShopOpen(false)} />}
-      {isDexOpen && <PigDexModal onClose={() => setIsDexOpen(false)} />}
+        <div className={floatingStyles.buttonWrap}>
+          {tutorialStep === "dexArrow" && (
+            <span className={floatingStyles.buttonArrow}><img src={arrow} alt="" className={floatingStyles.arrow}/></span>
+          )}
+          <button className={floatingStyles.button} onClick={handleOpenDex}>
+            <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
+          </button>
+        </div>
+      </div>
+
+      {isShopOpen && <ShopModal onClose={handleCloseShop} />}
+      {isDexOpen && <PigDexModal onClose={handleCloseDex} />}
       {isSettingsOpen && (
         <SettingsModal onClose={() => setIsSettingsOpen(false)} />
       )}
+
+      {tutorialStep === "welcome" && <TutorialWelcomeCard />}
+      {tutorialStep === "shopIntro" && <TutorialShopIntroCard />}
+      {tutorialStep === "dexIntro" && <TutorialDexIntroCard />}
+      {tutorialStep === "final" && <TutorialSuccessCard />}
     </div>
   );
 }

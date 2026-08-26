@@ -2,9 +2,11 @@
     display: grid;
     gap: 5px;
     padding: 10px;
-    max-width: 500px;
+    width: clamp(280px, 95vw, 500px);
     margin: 0 auto;
     background-color: #A67A51;
     border-radius: 20px;
     border: 6px solid #664628;
+    box-sizing: border-box;
 }
+
