@@ -3,12 +3,15 @@ import { playSound } from "../../../utils/sound";
 import { SOUNDS } from "../../../config/sounds";
 import { formatNumber } from "../../../utils/formatNumber";
 import { UpgradeRow } from "../UpgradeRow";
+import { translate } from "../../../services/i18n";
+import richPig from '../../../../public/assets/icon/richPig.png';
 
 export function RichPigTab() {
   const currency = useGameStore((state) => state.currency);
   const purchasedLevels = useGameStore((state) => state.upgrades.richPig.purchasedLevels);
   const buyRichPigUpgrade = useGameStore((state) => state.buyRichPigUpgrade);
   const getRichPigUpgradeCost = useGameStore((state) => state.getRichPigUpgradeCost);
+  const language = useGameStore((state) => state.language);
 
   const cost = getRichPigUpgradeCost();
   const isMaxed = cost === null;
@@ -26,9 +29,9 @@ export function RichPigTab() {
 
   return (
     <UpgradeRow
-      icon="/assets/icon/richPig.png" 
-      name="Богатая свинка"
-      descriptionText="+1% к шансу, что свинка даст x2 дохода"
+      icon={richPig}
+      name={translate(language, 'richPigTitle')}
+      descriptionText={translate(language, 'richPigDescription')}
       progressText={`${purchasedLevels} / 25`}
       costText={cost !== null ? formatNumber(cost) : ""}
       isMaxed={isMaxed}

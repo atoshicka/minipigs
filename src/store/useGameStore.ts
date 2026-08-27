@@ -1,10 +1,11 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 import type { GameState } from "../types/game.types";
 import type { PigInstanceData } from "../types/pig.types";
 import { Pig } from "../models/Pig";
 import { generateId } from "../utils/id";
 import { getEmptyCells, getRandomCells } from "../utils/grid";
+import { saveToYandex, loadFromYandex } from "../services/yandexSdk";
 import { START_CURRENCY, SPAWN_SPEED_UPGRADE, SPAWN_INTERVAL_MS, 
 BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER, 
 DOUBLE_PIG_CHANGE_PER_LEVEL,
@@ -61,9 +62,35 @@ interface GameActions {
   onDexOpened: () => void;
   onDexClosed: () => void;
   finishTutorial: () => void;
+
+  setLanguage: (lang: "ru" | "en") => void;
+  pauseGame: () => void;
+  resumeGame: () => void;
 }
 
 type GameStore = GameState & GameActions;
+
+const yandexStorage = createJSONStorage(() => ({
+  getItem: async (name: string) => {
+    const yandexData = await loadFromYandex();
+    if (yandexData) {
+      return JSON.stringify(yandexData);
+    }
+    return localStorage.getItem(name);
+  },
+
+  setItem: (name: string, value: string) => {
+    localStorage.setItem(name, value);
+    saveToYandex(JSON.parse(value));
+    return Promise.resolve();
+  },
+
+  removeItem: (name: string) => {
+    localStorage.removeItem(name);
+    saveToYandex({});
+    return Promise.resolve();
+  },
+}));
 
 export const useGameStore = create<GameStore>()(
   persist(
@@ -91,8 +118,11 @@ export const useGameStore = create<GameStore>()(
       lastSpawnAt: Date.now(),
       soundEnabled: true,
       tutorialStep: 'welcome',
+      language: "ru",
+      isPaused: false,
 
       spawnPig: () => {
+        if (get().isPaused) return;
         if (get().tutorialStep !== 'finished') return;
 
         const { board, catalog } = get();
@@ -135,6 +165,8 @@ export const useGameStore = create<GameStore>()(
       },
 
       collectIncome: () => {
+        if (get().isPaused) return;
+
         const { board, currency } = get();
         const now = Date.now();
         const richChance = get().getRichPigChance();
@@ -416,7 +448,7 @@ export const useGameStore = create<GameStore>()(
         set({ tutorialStep: 'finished' });
       },
 
-            continueToShopArrow: () => {
+      continueToShopArrow: () => {
         if (get().tutorialStep !== 'shopIntro') return;
         set({ tutorialStep: 'shopArrow' });
       },
@@ -445,10 +477,23 @@ export const useGameStore = create<GameStore>()(
         if (get().tutorialStep !== 'waitDexClose') return;
         set({ tutorialStep: 'final' });
       },
+
+      setLanguage: (lang) => {
+        set({ language: lang });
+      },
+
+      pauseGame: () => {
+        set({ isPaused: true });
+      },
+
+      resumeGame: () => {
+        set({ isPaused: false });
+      },
     }),
 
     {
       name: "piggy-merge-save",
+      storage: yandexStorage,
     }
   )
 );

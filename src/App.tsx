@@ -18,10 +18,11 @@ import catalog from '../public/assets/icon/catalog.png';
 import updates from '../public/assets/icon/updates.png';
 import arrow from '../public/assets/icon/arrow.svg';
 import { usePreloadImages } from "./hooks/usePreloadImages";
+import { getYandexLanguage, notifyGameReady } from "./services/yandexSdk";
+import { translate } from "./services/i18n";
 
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 import './App.css';
-
 
 function App() {
   useGameLoop();
@@ -35,6 +36,9 @@ function App() {
   const onShopClosed = useGameStore((state) => state.onShopClosed);
   const onDexOpened = useGameStore((state) => state.onDexOpened);
   const onDexClosed = useGameStore((state) => state.onDexClosed);
+  const setLanguage = useGameStore((state) => state.setLanguage);
+  const language = useGameStore((state) => state.language);
+  
   const hasInitialized = useRef(false);
 
   const [isShopOpen, setIsShopOpen] = useState(false);
@@ -48,7 +52,10 @@ function App() {
     if (tutorialStep === "finished" && board.length === 0) {
       spawnPig();
     }
-  }, [board.length, spawnPig, tutorialStep]);
+
+    notifyGameReady();
+    getYandexLanguage().then(setLanguage);
+  }, [board.length, spawnPig, tutorialStep, setLanguage]);
 
   function handleOpenShop() {
     playSound(SOUNDS.click);
@@ -85,7 +92,7 @@ function App() {
             <span className={floatingStyles.buttonArrow}><img src={arrow} alt="" className={floatingStyles.arrow}/></span>
           )}
           <button className={floatingStyles.button} onClick={handleOpenShop}>
-            <img src={updates} alt="магазин" className={floatingStyles.buttonIcon} />
+            <img src={updates} alt={translate(language, 'shopIntroTitle')} className={floatingStyles.buttonIcon} />
           </button>
         </div>
 
@@ -94,7 +101,7 @@ function App() {
             <span className={floatingStyles.buttonArrow}><img src={arrow} alt="" className={floatingStyles.arrow}/></span>
           )}
           <button className={floatingStyles.button} onClick={handleOpenDex}>
-            <img src={catalog} alt="свинопедия" className={floatingStyles.buttonIcon} />
+            <img src={catalog} alt={translate(language, 'dexTitle')} className={floatingStyles.buttonIcon} />
           </button>
         </div>
       </div>

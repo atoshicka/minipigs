@@ -4,12 +4,14 @@ import { SOUNDS } from "../../../config/sounds";
 import { formatNumber } from "../../../utils/formatNumber";
 import { UpgradeRow } from "../UpgradeRow";
 import elitePig from '../../../../public/assets/icon/elitePig.png';
+import { translate } from "../../../services/i18n";
 
 export function ElitePigTab() {
     const currency = useGameStore((state) => state.currency);
     const purchasedLevels = useGameStore((state) => state.upgrades.elitePig.purchasedLevels);
     const buyElitePigUpgrade = useGameStore((state) => state.buyElitePigUpgrade);
     const getElitePigUpgradeCost = useGameStore((state) => state.getElitePigUpgradeCost);
+    const language = useGameStore((state) => state.language);
 
     const cost = getElitePigUpgradeCost();
     const isMaxed = cost === null;
@@ -27,8 +29,8 @@ export function ElitePigTab() {
     return (
         <UpgradeRow
         icon={elitePig}
-        name="Элитная свинка"
-        descriptionText="+1% к шансу, что появится свинка уровня выше"
+        name={translate(language, 'elitePigTitle')}
+        descriptionText={translate(language, 'elitePigDescription')}
         progressText={`${purchasedLevels} / 75`}
         costText={cost !== null ? formatNumber(cost) : ""}
         isMaxed={isMaxed}

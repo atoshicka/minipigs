@@ -14,13 +14,10 @@ export function getAllCells(): Cell[] {
     return cells;
 }
 
-// поиск свободных ячеек
 export function getEmptyCells(board: PigInstanceData[]): Cell[] {
     const allCells = getAllCells();
-
-    // берем у каждой свинки ее id
+    
     const occupiedCellIds = board.map((pig) => pig.cellId);
-    // оставляем только тех, что находятся на сетке
     return allCells.filter((cell) => !occupiedCellIds.includes(cell.id));
 }
 

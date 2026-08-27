@@ -4,12 +4,14 @@ import { formatNumber } from "../../../utils/formatNumber";
 import { playSound } from "../../../utils/sound";
 import { UpgradeRow } from "../UpgradeRow";
 import doublePig from '../../../../public/assets/icon/doublePig.png';
+import { translate } from "../../../services/i18n";
 
 export function DoublePigTab() {
     const currency = useGameStore((state) => state.currency);
     const purchasedLevels = useGameStore((state) => state.upgrades.doublePig.purchasedLevels);
     const buyDoublePigUpgrade = useGameStore((state) => state.buyDoublePigUpgrade);
     const getDoublePigUpgradeCost = useGameStore((state) => state.getDoublePigUpgradeCost);
+    const language = useGameStore((state) => state.language);
 
     const cost = getDoublePigUpgradeCost();
     const isMaxed = cost === null;
@@ -27,8 +29,8 @@ export function DoublePigTab() {
     return (
         <UpgradeRow
         icon={doublePig}
-        name="Двойная свинка"
-        descriptionText="+1% к шансу, что появятся 2 свинки сразу"
+        name={translate(language, 'doublePigTitle')}
+        descriptionText={translate(language, 'doublePigDescription')}
         progressText={`${purchasedLevels} / 50`}
         costText={cost !== null ? formatNumber(cost) : ""}
         isMaxed={isMaxed}

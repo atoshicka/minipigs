@@ -1,0 +1,73 @@
+export type Language = "ru" | "en";
+
+const TRANSLATIONS = {
+    ru: {
+        welcomeTitle: "Привет!",
+        welcomeText: `В этой игре тебе предстоит объединять свинок, чтобы
+        получать новых - более редких и приносящих больше монет!`,
+        next: 'Далее',
+        shopIntroTitle: 'Магазин',
+        shopIntroText: 'Ты также можешь покупать улучшения в магазине, чтобы прокачка стала проще и быстрее!',
+        dexIntroTitle: 'Свинапедия',
+        dexIntroText: 'Ты можешь увидеть открытых тобой свинок в свинапедии!',
+        successTitle: 'Отлично!',
+        successText: 'Соединяй и попробуй открыть всех свинок!',
+        play: 'Играть',
+        mergeHint: 'Соедини!',
+        shopTitle: 'Улучшения',
+        dexTitle: 'Свинапедия',
+        settingsTitle: 'Настройки',
+        soundLabel: 'Звук',
+        resetButton: 'Сбросить прогресс',
+        resetConfirmText: 'Весь прогресс будет удалён без возможности восстановления. Точно?',
+        resetCancel: 'Отмена',
+        resetConfirm: 'Да, сбросить',
+        bestPigTitle: 'Лучшая свинка',
+        bestPigDescription: 'Свинки появляются на один уровень выше',
+        doublePigTitle: 'Двойная свинка',
+        doublePigDescription: '+1% к шансу, что появятся 2 свинки сразу',
+        elitePigTitle: 'Элитная свинка',
+        elitePigDescription: '+1% к шансу, что появится свинка уровня выше',
+        fastPigTitle: 'Быстрая свинка',
+        fastPigDescription: 'Свинка появляется на 0.1с быстрее',
+        richPigTitle: 'Богатая свинка',
+        richPigDescription: '+1% к шансу, что свинка даст x2 дохода',
+    },
+    en: {
+        welcomeTitle: 'Hello!',
+        welcomeText: 'In this game, you`ll have to merge pigs to get new ones - rarer ones that bring in more coins!',
+        next: 'next',
+        shopIntroTitle: 'Shop',
+        shopIntroText: 'You can also buy upgrades in the store to make leveling up easier and faster!',
+        dexIntroTitle: 'Pigdex',
+        dexIntroText: 'You can see the pigs you’ve discovered on the pigdex!',
+        successTitle: 'Great!',
+        successText: 'Merge them and try to unlock all the pigs!',
+        play: 'Play',
+        mergeHint: 'Merge them!',
+        shopTitle: 'Upgrades',
+        dexTitle: 'Pigdex',
+        settingsTitle: 'Settings',
+        soundLabel: 'Sound',
+        resetButton: 'Reset progress',
+        resetConfirmText: 'All progress will be deleted permanently. Are you sure?',
+        resetCancel: 'Cancel',
+        resetConfirm: 'Yes, reset',
+        bestPigTitle: 'Best pig',
+        bestPigDescription: 'The pigs appear one level higher',
+        doublePigTitle: 'Double pig',
+        doublePigDescription: '+1% chance that 2 pigs will appear at once',
+        elitePigTitle: 'Elite pig',
+        elitePigDescription: '+1% chance that a level‑higher pig will appear',
+        fastPigTitle: 'Fast pig',
+        fastPigDescription: 'The pig appears 0.1s faster',
+        richPigTitle: 'Rich pig',
+        richPigDescription: '+1% chance that the pig will double the income',
+    },
+} as const;
+
+export type TranslationKey = keyof typeof TRANSLATIONS['ru'];
+
+export function translate(language: Language, key: TranslationKey): string {
+    return TRANSLATIONS[language][key];
+}

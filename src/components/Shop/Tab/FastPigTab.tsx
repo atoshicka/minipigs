@@ -4,12 +4,14 @@ import { formatNumber } from "../../../utils/formatNumber";
 import { playSound } from "../../../utils/sound";
 import { UpgradeRow } from "../UpgradeRow";
 import fastPig from '../../../../public/assets/icon/fastPig.png';
+import { translate } from "../../../services/i18n";
 
 export function FastPigTab() {
     const currency = useGameStore((state) => state.currency);
     const purchasedLevels = useGameStore((state) => state.upgrades.fastPig.purchasedLevels);
     const buyFastPigUpgrade = useGameStore((state) => state.buySpawnSpeedUpgrade);
     const getUpgradeCost = useGameStore((state) => state.getUpgradeCost);
+    const language = useGameStore((state) => state.language);
 
     const cost = getUpgradeCost();
     const isMaxed = cost === null;
@@ -27,8 +29,8 @@ export function FastPigTab() {
     return (
     <UpgradeRow
       icon={fastPig}
-      name="Быстрая свинка"
-      descriptionText="Свинка появляется на 0.1с быстрее"
+      name={translate(language, 'fastPigTitle')}
+      descriptionText={translate(language, 'fastPigDescription')}
       progressText={`${purchasedLevels} / 40`}
       costText={cost !== null ? formatNumber(cost) : ""}
       isMaxed={isMaxed}

@@ -1,17 +1,14 @@
 export interface PigLevelConfig {
     level: number;
-    name: string;
     image: string;
-    baseIncomeAmount: number; // сколько валюты дает свинка за один тик
+    baseIncomeAmount: number;
 }
 
-// конкретная свинка, лежащая в настоящее время на поле.
-
 export interface PigInstanceData {
-    instanceId: string; // уникальный id свинки на поле
+    instanceId: string;
     level: number; 
-    cellId: string; // id ячейки поля, в которой сейчас стоит свинка
-    lastIncomeAt: number; // время последнего получения валюты
+    cellId: string;
+    lastIncomeAt: number;
     lastIncomeWasRich?: boolean;
 }
 

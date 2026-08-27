@@ -5,12 +5,14 @@ import { playSound } from "../../../utils/sound";
 import { SOUNDS } from "../../../config/sounds";
 import { UpgradeRow } from "../UpgradeRow";
 import bestPig from '../../../../public/assets/icon/bestPig.png';
+import { translate } from "../../../services/i18n";
 
 export function BestPigTab() {
     const currency = useGameStore((state) => state.currency);
     const purchasedLevels = useGameStore((state) => state.upgrades.bestPig.purchasedLevels);
     const buyBestPigUpgrade = useGameStore((state) => state.buyBestPigUpgrade);
     const getBestPigUpgradeCost = useGameStore((state) => state.getBestPigUpgradeCost);
+    const language = useGameStore((state) => state.language);
 
     const cost = getBestPigUpgradeCost();
     const isMaxed = cost === null;
@@ -30,8 +32,8 @@ export function BestPigTab() {
     return (
         <UpgradeRow
         icon={bestPig}
-        name="Лучшая свинка"
-        descriptionText="Свинки появляются на один уровень выше"
+        name={translate(language, 'bestPigTitle')}
+        descriptionText={translate(language, 'bestPigDescription')}
         progressText={`${purchasedLevels} / ${maxPurchases}`}
         costText={cost !== null ? formatNumber(cost) : ""}
         isMaxed={isMaxed}
