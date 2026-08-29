@@ -12,6 +12,15 @@
     -webkit-user-select: none;
     animation-fill-mode: backwards;
     will-change: transform, opacity;
+    outline: none;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
 }
 
 .pigCard:active {

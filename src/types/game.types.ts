@@ -49,4 +49,5 @@ export interface GameState {
     tutorialStep: TutorialStep;
     language: 'ru' | 'en';
     isPaused: boolean;
+    incomeTickCounter: number;
 }

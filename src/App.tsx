@@ -20,6 +20,7 @@ import arrow from '../public/assets/icon/arrow.svg';
 import { usePreloadImages } from "./hooks/usePreloadImages";
 import { getYandexLanguage, notifyGameReady } from "./services/yandexSdk";
 import { translate } from "./services/i18n";
+import { GameCompletedCard } from "./components/Tutorial/GameCompletedCard";
 
 import floatingStyles from "./components/FloatingButtons/FloatingButtons.module.css";
 import './App.css';
@@ -38,6 +39,7 @@ function App() {
   const onDexClosed = useGameStore((state) => state.onDexClosed);
   const setLanguage = useGameStore((state) => state.setLanguage);
   const language = useGameStore((state) => state.language);
+  const isGameCompleted = useGameStore((state) => state.isGameCompleted);
   
   const hasInitialized = useRef(false);
 
@@ -116,6 +118,7 @@ function App() {
       {tutorialStep === "shopIntro" && <TutorialShopIntroCard />}
       {tutorialStep === "dexIntro" && <TutorialDexIntroCard />}
       {tutorialStep === "final" && <TutorialSuccessCard />}
+      {tutorialStep === 'finished' && isGameCompleted() && <GameCompletedCard/>}
     </div>
   );
 }

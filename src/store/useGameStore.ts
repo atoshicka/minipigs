@@ -66,6 +66,8 @@ interface GameActions {
   setLanguage: (lang: "ru" | "en") => void;
   pauseGame: () => void;
   resumeGame: () => void;
+
+  isGameCompleted: () => boolean;
 }
 
 type GameStore = GameState & GameActions;
@@ -120,6 +122,8 @@ export const useGameStore = create<GameStore>()(
       tutorialStep: 'welcome',
       language: "ru",
       isPaused: false,
+      incomeTickCounter: 0,
+      incomeBoostActiveUntil: null,
 
       spawnPig: () => {
         if (get().isPaused) return;
@@ -144,11 +148,14 @@ export const useGameStore = create<GameStore>()(
           ? Math.min(spawnLevel + 1, PIG_LEVELS.length)
           : spawnLevel;
 
+          const pig = new Pig({ instanceId: "", level, cellId: "", lastIncomeAt: 0, nextIncomeTick: 0 });
+
           return {
             instanceId: generateId(),
             level,
             cellId: cell.id,
             lastIncomeAt: Date.now(), 
+            nextIncomeTick: get().incomeTickCounter + pig.getIncomeIntervalTicks(),
           };
         });
 
@@ -164,35 +171,37 @@ export const useGameStore = create<GameStore>()(
         });
       },
 
-      collectIncome: () => {
+            collectIncome: () => {
         if (get().isPaused) return;
 
-        const { board, currency } = get();
-        const now = Date.now();
-        const richChance = get().getRichPigChance();
+        const { board, currency, incomeTickCounter } = get();
+        const currentTick = incomeTickCounter + 1;
+        const richChance = get().getRichPigChance(); 
         let earned = 0;
 
         const updatedBoard = board.map((pigData) => {
+          if (currentTick < pigData.nextIncomeTick) return pigData;
+
           const pig = new Pig(pigData);
-          const interval = pig.getIncomeIntervalMs();
+          const isRich = richChance > 0 && Math.random() < richChance;
+          let amount = pig.getIncomeAmount();
 
-          if (now - pigData.lastIncomeAt >= interval) {
-            const isRich = richChance > 0 && Math.random() < richChance;
-            const baseAmount = pig.getIncomeAmount();
-            const amount = isRich ? baseAmount * 2 : baseAmount;
+          if (isRich) amount *= 2;
 
-            earned += amount;
+          earned += amount;
 
-            return { ...pigData, lastIncomeAt: now, lastIncomeWasRich: isRich };
-          }
-          return pigData;
+          return {
+            ...pigData,
+            lastIncomeAt: Date.now(),
+            lastIncomeWasRich: isRich,
+            nextIncomeTick: currentTick + pig.getIncomeIntervalTicks(),
+          };
         });
-
-        if (earned === 0) return;
 
         set({
           board: updatedBoard,
           currency: currency + earned,
+          incomeTickCounter: currentTick,
         });
       },
 
@@ -210,12 +219,14 @@ export const useGameStore = create<GameStore>()(
         if (!pigA.canMergeWith(pigB)) return false;
 
         const newLevel = pigA.getNextLevel();
+        const pigTemplate = new Pig({ instanceId: "", level: newLevel, cellId: "", lastIncomeAt: 0, nextIncomeTick: 0 });
 
         const mergedPig: PigInstanceData = {
           instanceId: generateId(),
           level: newLevel,
           cellId: dataB.cellId,
           lastIncomeAt: Date.now(),
+          nextIncomeTick: get().incomeTickCounter + pigTemplate.getIncomeIntervalTicks(),
         };
 
         const boardWithoutOldPigs = board.filter(
@@ -422,19 +433,24 @@ export const useGameStore = create<GameStore>()(
       },
 
       startTutorialMerge: () => {
-        const { board, catalog } = get();
+        const { board, catalog, incomeTickCounter } = get();
+
+        const template = new Pig({ instanceId: "", level: 1, cellId: "", lastIncomeAt: 0, nextIncomeTick: 0 });
+        const nextTick = incomeTickCounter + template.getIncomeIntervalTicks();
 
         const pigA: PigInstanceData = {
           instanceId: generateId(),
           level: 1,
           cellId: TUTORIAL_CELL_A,
           lastIncomeAt: Date.now(),
+          nextIncomeTick: nextTick,
         };
         const pigB: PigInstanceData = {
           instanceId: generateId(),
           level: 1,
           cellId: TUTORIAL_CELL_B,
           lastIncomeAt: Date.now(),
+          nextIncomeTick: nextTick,
         };
 
         set({
@@ -489,6 +505,12 @@ export const useGameStore = create<GameStore>()(
       resumeGame: () => {
         set({ isPaused: false });
       },
+
+      isGameCompleted: () => {
+        const { catalog } = get();
+        return PIG_LEVELS.every((pigConfig) => catalog[pigConfig.level] === true);
+      },
+      
     }),
 
     {

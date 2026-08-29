@@ -33,6 +33,9 @@ const TRANSLATIONS = {
         richPigTitle: 'Богатая свинка',
         richPigDescription: '+1% к шансу, что свинка даст x2 дохода',
         money: 'Деньги',
+        endTitle: 'Позравляем!',
+        endText: 'Вы открыли всех свинок! Спасибо, что прошли игру до конца.',
+        restart: 'Начать заново',
     },
     en: {
         welcomeTitle: 'Hello!',
@@ -65,6 +68,9 @@ const TRANSLATIONS = {
         richPigTitle: 'Rich pig',
         richPigDescription: '+1% chance that the pig will double the income',
         money: 'Money',
+        endTitle: 'Congratulations!',
+        endText: 'You`ve unlocked all the pigs! Thank you for completing the game.',
+        restart: 'Start over',
     },
 } as const;
 

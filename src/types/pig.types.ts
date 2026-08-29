@@ -10,6 +10,7 @@ export interface PigInstanceData {
     cellId: string;
     lastIncomeAt: number;
     lastIncomeWasRich?: boolean;
+    nextIncomeTick: number;
 }
 
 export interface PigCatalogEntry {
