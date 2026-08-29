@@ -14,11 +14,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   const toggleSound = useGameStore((state) => state.toggleSound);
   const resetGame = useGameStore((state) => state.resetGame);
   const language = useGameStore((state) => state.language);
+  const setLanguage = useGameStore((state) => state.setLanguage);
 
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
-    <Modal title="Настройки" onClose={onClose}>
+    <Modal title={translate(language, 'settingsTitle')} onClose={onClose}>
       <div className={styles.row}>
         <span className={styles.rowLabel}>{translate(language, 'soundLabel')}</span>
         <button
@@ -27,6 +28,23 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
         >
           <span className={styles.toggleKnob} />
         </button>
+      </div>
+
+      <div className={styles.row}>
+        <div className={styles.langButtons}>
+          <button 
+            className={`${styles.langButton} ${language === 'ru' ? styles.langButtonActive : ''}`}
+            onClick={() => setLanguage('ru')}
+          >
+            Русский
+          </button>
+          <button
+          className={`${styles.langButton} ${language === 'en' ? styles.langButtonActive : ''}`}
+          onClick={() => setLanguage('en')}
+          >
+            English
+          </button>
+        </div>
       </div>
 
       <div className={styles.divider} />

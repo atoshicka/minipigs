@@ -20,10 +20,6 @@ export class Pig {
         return getPigConfig(this.level);
     }
 
-    get name(): string {
-        return this.config.name;
-    }
-
     get image(): string {
         return this.config.image;
     }

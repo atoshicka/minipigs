@@ -90,3 +90,25 @@
 .confirmButtons .dangerButton {
   flex: 1;
 }
+
+.langButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.langButton {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #eeeeee;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #888;
+}
+
+.langButtonActive {
+  background: #E3CBB5;
+  border-color: #664628;
+  color: #333;
+}

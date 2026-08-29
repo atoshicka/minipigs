@@ -18,7 +18,7 @@ export function PigDexGrid() {
           >
             {isDiscovered ? (
               <>
-                <img src={pigConfig.image} alt={pigConfig.name} className={styles.image} />
+                <img src={pigConfig.image} className={styles.image} />
               </>
             ) : (
               <>

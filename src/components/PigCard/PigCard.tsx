@@ -49,7 +49,7 @@ export function PigCard({ pig: pigData, cellIndex = 0, showTutorialArrow = false
         {...listeners}
         >
             {showTutorialArrow && <span className={styles.tutorialArrow}><img src={arrow} alt="" className={styles.arrow}/></span>}
-            <img src={pig.image} alt={pig.name} className={styles.image} />
+            <img src={pig.image} className={styles.image} />
 
             {floatKey !== null && (
                 <span

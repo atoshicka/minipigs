@@ -32,6 +32,7 @@ const TRANSLATIONS = {
         fastPigDescription: 'Свинка появляется на 0.1с быстрее',
         richPigTitle: 'Богатая свинка',
         richPigDescription: '+1% к шансу, что свинка даст x2 дохода',
+        money: 'Деньги',
     },
     en: {
         welcomeTitle: 'Hello!',
@@ -63,6 +64,7 @@ const TRANSLATIONS = {
         fastPigDescription: 'The pig appears 0.1s faster',
         richPigTitle: 'Rich pig',
         richPigDescription: '+1% chance that the pig will double the income',
+        money: 'Money',
     },
 } as const;
 
