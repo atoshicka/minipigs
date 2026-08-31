@@ -89,6 +89,34 @@ export async function saveToYandex(data: Record<string, unknown>): Promise<boole
   }
 }
 
+const SAVE_THROTTLE_MS = 10000;
+let lastSaveTime = 0;
+let pendingData: Record<string, unknown> | null = null;
+let pendingTimer: ReturnType<typeof setTimeout> | null = null;
+
+export function queueSaveToYandex(data: Record<string, unknown>) {
+  pendingData = data;
+
+  const now = Date.now();
+  const timeSinceLastSave = now - lastSaveTime;
+
+  if (timeSinceLastSave >= SAVE_THROTTLE_MS) {
+    lastSaveTime = now;
+    saveToYandex(pendingData);
+    pendingData = null;
+  } else if (!pendingTimer) {
+    const delay = SAVE_THROTTLE_MS - timeSinceLastSave;
+    pendingTimer = setTimeout(() => {
+      if (pendingData) {
+        lastSaveTime = Date.now();
+        saveToYandex(pendingData);
+        pendingData = null;
+      }
+      pendingTimer = null;
+    }, delay);
+  }
+}
+
 export async function loadFromYandex(): Promise<Record<string, unknown> | null> {
   const player = await getYandexPlayer();
   if (!player) return null;

@@ -5,7 +5,7 @@ import type { PigInstanceData } from "../types/pig.types";
 import { Pig } from "../models/Pig";
 import { generateId } from "../utils/id";
 import { getEmptyCells, getRandomCells } from "../utils/grid";
-import { saveToYandex, loadFromYandex } from "../services/yandexSdk";
+import { saveToYandex, loadFromYandex, queueSaveToYandex } from "../services/yandexSdk";
 import { START_CURRENCY, SPAWN_SPEED_UPGRADE, SPAWN_INTERVAL_MS, 
 BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER, 
 DOUBLE_PIG_CHANGE_PER_LEVEL,
@@ -83,7 +83,7 @@ const yandexStorage = createJSONStorage(() => ({
 
   setItem: (name: string, value: string) => {
     localStorage.setItem(name, value);
-    saveToYandex(JSON.parse(value));
+    queueSaveToYandex(JSON.parse(value));
     return Promise.resolve();
   },
 
@@ -171,12 +171,12 @@ export const useGameStore = create<GameStore>()(
         });
       },
 
-            collectIncome: () => {
+      collectIncome: () => {
         if (get().isPaused) return;
 
         const { board, currency, incomeTickCounter } = get();
         const currentTick = incomeTickCounter + 1;
-        const richChance = get().getRichPigChance(); 
+        const richChance = get().getRichPigChance();
         let earned = 0;
 
         const updatedBoard = board.map((pigData) => {
@@ -510,7 +510,7 @@ export const useGameStore = create<GameStore>()(
         const { catalog } = get();
         return PIG_LEVELS.every((pigConfig) => catalog[pigConfig.level] === true);
       },
-      
+
     }),
 
     {

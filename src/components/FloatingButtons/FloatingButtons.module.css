@@ -5,6 +5,7 @@
   display: flex;
   gap: 20px;
   z-index: 999;
+  padding-top: 20px;
 }
 
 .button {
@@ -55,8 +56,16 @@
 }
 
 @media (max-width: 380px) {
+
+  .catalogBtn {
+    right: 12px;
+    bottom: 12px;
+    gap: 12px;
+  }
+
   .button {
-    width: 60px;
-    height: 60px;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
   }
 }
