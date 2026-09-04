@@ -5,6 +5,7 @@ import { playSound } from "../../../utils/sound";
 import { UpgradeRow } from "../UpgradeRow";
 import fastPig from '../../../../public/assets/icon/fastPig.png';
 import { translate } from "../../../services/i18n";
+import { SPAWN_SPEED_UPGRADE } from "../../../config/gameConfig";
 
 export function FastPigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -31,7 +32,7 @@ export function FastPigTab() {
       icon={fastPig}
       name={translate(language, 'fastPigTitle')}
       descriptionText={translate(language, 'fastPigDescription')}
-      progressText={`${purchasedLevels} / 40`}
+      progressText={`${purchasedLevels} / ${SPAWN_SPEED_UPGRADE.maxLevel}`}
       costText={cost !== null ? formatNumber(cost) : ""}
       isMaxed={isMaxed}
       disabled={isDisabled}

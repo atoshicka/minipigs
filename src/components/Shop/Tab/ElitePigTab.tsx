@@ -5,6 +5,7 @@ import { formatNumber } from "../../../utils/formatNumber";
 import { UpgradeRow } from "../UpgradeRow";
 import elitePig from '../../../../public/assets/icon/elitePig.png';
 import { translate } from "../../../services/i18n";
+import { ELITE_PIG_MAX_LEVEL } from "../../../config/gameConfig";
 
 export function ElitePigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -31,7 +32,7 @@ export function ElitePigTab() {
         icon={elitePig}
         name={translate(language, 'elitePigTitle')}
         descriptionText={translate(language, 'elitePigDescription')}
-        progressText={`${purchasedLevels} / 75`}
+        progressText={`${purchasedLevels} / ${ELITE_PIG_MAX_LEVEL}`}
         costText={cost !== null ? formatNumber(cost) : ""}
         isMaxed={isMaxed}
         disabled={isDisabled}

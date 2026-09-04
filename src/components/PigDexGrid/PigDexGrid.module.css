@@ -14,11 +14,13 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  cursor: pointer;
 }
 
 .locked {
   background: #664628;
   border-color: black;
+  cursor: not-allowed;
 }
 
 .image {

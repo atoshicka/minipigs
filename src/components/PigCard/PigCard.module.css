@@ -104,11 +104,11 @@
 
 @keyframes popIn {
   0% {
-    transform: scale(0);
+    transform: scale(0.75);
     opacity: 0;
   }
   60% {
-    transform: scale(1);
+    transform: scale(1.01);
     opacity: 1;
   }
   100% {

@@ -89,3 +89,25 @@
   color: #4caf50;
   padding: 8px 10px;
 }
+
+@media (max-width: 380px) {
+  .rowName {
+    font-size: 12px;
+  }
+
+  .rowDescription {
+    font-size: 10px;
+  }
+
+  .rowMaxed {
+    font-size: 10px;
+  }
+
+  .rowProgress {
+    font-size: 8px;
+  }
+
+  .rowBuyButton {
+    font-size: 10px;
+  }
+}

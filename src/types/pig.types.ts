@@ -1,7 +1,11 @@
+import type { TranslationKey } from "../services/i18n";
+
 export interface PigLevelConfig {
     level: number;
     image: string;
     baseIncomeAmount: number;
+    name: TranslationKey;
+    description: TranslationKey;
 }
 
 export interface PigInstanceData {
@@ -10,7 +14,6 @@ export interface PigInstanceData {
     cellId: string;
     lastIncomeAt: number;
     lastIncomeWasRich?: boolean;
-    nextIncomeTick: number;
 }
 
 export interface PigCatalogEntry {

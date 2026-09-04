@@ -7,14 +7,12 @@ export class Pig {
     readonly level: number; // уровень свинки на поле
     cellId: string; // id ячейки где находится конкретная свинка
     lastIncomeAt: number; // последнее получение дохода свинки
-    nextIncomeTick: number;
 
     constructor(data: PigInstanceData) {
         this.instanceId = data.instanceId;
         this.level = data.level;
         this.cellId = data.cellId;
         this.lastIncomeAt = data.lastIncomeAt;
-        this.nextIncomeTick = data.nextIncomeTick;
     }
 
     // получение конфигурации для уровня свинки
@@ -62,7 +60,6 @@ export class Pig {
             level: this.level,
             cellId: this.cellId,
             lastIncomeAt: this.lastIncomeAt,
-            nextIncomeTick: this.nextIncomeTick,
         };
     }
 }

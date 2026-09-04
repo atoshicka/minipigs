@@ -82,7 +82,7 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="appContainer">
       <TopBar onOpenSettings={() => setIsSettingsOpen(true)} />
       <GameBoard />
 

@@ -5,6 +5,7 @@ import { playSound } from "../../../utils/sound";
 import { UpgradeRow } from "../UpgradeRow";
 import doublePig from '../../../../public/assets/icon/doublePig.png';
 import { translate } from "../../../services/i18n";
+import { DOUBLE_PIG_MAX_LEVEL } from "../../../config/gameConfig";
 
 export function DoublePigTab() {
     const currency = useGameStore((state) => state.currency);
@@ -31,7 +32,7 @@ export function DoublePigTab() {
         icon={doublePig}
         name={translate(language, 'doublePigTitle')}
         descriptionText={translate(language, 'doublePigDescription')}
-        progressText={`${purchasedLevels} / 50`}
+        progressText={`${purchasedLevels} / ${DOUBLE_PIG_MAX_LEVEL}`}
         costText={cost !== null ? formatNumber(cost) : ""}
         isMaxed={isMaxed}
         disabled={isDisabled}

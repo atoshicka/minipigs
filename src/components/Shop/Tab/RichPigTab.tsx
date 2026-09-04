@@ -5,6 +5,7 @@ import { formatNumber } from "../../../utils/formatNumber";
 import { UpgradeRow } from "../UpgradeRow";
 import { translate } from "../../../services/i18n";
 import richPig from '../../../../public/assets/icon/richPig.png';
+import { RICH_PIG_MAX_LEVEL } from "../../../config/gameConfig";
 
 export function RichPigTab() {
   const currency = useGameStore((state) => state.currency);
@@ -32,7 +33,7 @@ export function RichPigTab() {
       icon={richPig}
       name={translate(language, 'richPigTitle')}
       descriptionText={translate(language, 'richPigDescription')}
-      progressText={`${purchasedLevels} / 25`}
+      progressText={`${purchasedLevels} / ${RICH_PIG_MAX_LEVEL}`}
       costText={cost !== null ? formatNumber(cost) : ""}
       isMaxed={isMaxed}
       disabled={isDisabled}

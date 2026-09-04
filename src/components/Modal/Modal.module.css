@@ -161,4 +161,13 @@
   .panelBody::-webkit-scrollbar-thumb {
     background: transparent;
   }
+
+  .panelTitle {
+    font-size: 18px;
+  }
+
+  .closeButton {
+    width: 28px;
+    height: 28px;
+  }
 }
