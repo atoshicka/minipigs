@@ -59,6 +59,7 @@
 
   .catalogBtn {
     gap: 16px;
+    margin-top: -25px;
   }
 
   .button {
