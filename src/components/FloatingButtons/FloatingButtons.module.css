@@ -71,6 +71,6 @@
 
 @media (max-width: 768px) {
   .catalogBtn {
-    transform: translateY(-30px);
+    transform: translateY(-60px);
   }
 }
