@@ -56,7 +56,16 @@ export const PIG_LEVELS_DATA: PigLevelData[] = [
     { level: 43, name: 'pigLemon', description: 'pigLemonDescription', image: "assets/pigs/pigLemon.png" },
     { level: 44, name: 'pigSheriff', description: 'pigSheriffDescription', image: "assets/pigs/pigSheriff.png" },
     { level: 45, name: 'pigCow', description: 'pigCowDescription', image: "assets/pigs/pigCow.png" },
-    { level: 46, name: 'trophy', description: 'trophyDescription', image: "assets/pigs/trophy.png" },
+    { level: 46, name: 'pigStar', description: 'pigStarDescription', image: "assets/pigs/pigStar.png" },
+    { level: 47, name: 'pigNinja', description: 'pigNinjaDescription', image: "assets/pigs/pigNinja.png" },
+    { level: 48, name: 'pigScientist', description: 'pigScientistDescription', image: "assets/pigs/pigScientist.png" },
+    { level: 49, name: 'pigCat', description: 'pigCatDescription', image: "assets/pigs/pigCat.png" },
+    { level: 50, name: 'pigInHandcuffs', description: 'pigInHandcuffsDescription', image: "assets/pigs/pigInHandcuffs.png" },
+    { level: 51, name: 'pigHacker', description: 'pigHackerDescription', image: "assets/pigs/pigHacker.png" },
+    { level: 52, name: 'pigMochi', description: 'pigMochiDescription', image: "assets/pigs/pigMochi.png" },
+    { level: 53, name: 'pigDiscoBall', description: 'pigDiscoBallDescription', image: "assets/pigs/pigDiscoball.png" },
+    { level: 54, name: 'pigAlien', description: 'pigAlienDescription', image: "assets/pigs/pigAlien.png" },
+    { level: 55, name: 'trophy', description: 'trophyDescription', image: "assets/pigs/trophy.png" },
 ];
 
 export const PIG_LEVELS: PigLevelConfig[] = PIG_LEVELS_DATA.map((data) => ({

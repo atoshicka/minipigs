@@ -1,4 +1,4 @@
-const SUFFIXES = ["K", "M", "B", "T", "Q", "Qu", "Sx", "Sp", "Oc"];
+const SUFFIXES = ["K", "M", "B", "T", "Q", "Qu", "Sx", "Sp", "Oc", "No", "Dc", "UDc", "DDc", "TDc"];
 
 const HIGH_PRECISION_TIER = 2;
 
