@@ -1,11 +1,11 @@
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import type { GameState } from "../types/game.types";
 import type { PigInstanceData } from "../types/pig.types";
 import { Pig } from "../models/Pig";
 import { generateId } from "../utils/id";
 import { getEmptyCells, getRandomCells } from "../utils/grid";
-import { saveToYandex, loadFromYandex, queueSaveToYandex } from "../services/yandexSdk";
+import { getLanguage } from "../services/platform";
 import { START_CURRENCY, SPAWN_SPEED_UPGRADE, SPAWN_INTERVAL_MS, 
 BEST_PIG_UPGRADE_BASE_COST, BEST__PIG__COST__MULTIPLIER, 
 DOUBLE_PIG_CHANGE_PER_LEVEL,
@@ -24,6 +24,8 @@ RICH_PIG_MAX_LEVEL,
 RICH_PIG_CHANCE_PER_LEVEL,
 } from "../config/gameConfig";
 import { PIG_LEVELS } from "../config/pigsConfig";
+
+const SAVE_KEY = "piggy-merge-save";
 
 interface GameActions {
   spawnPig: () => void;
@@ -72,28 +74,6 @@ interface GameActions {
 
 type GameStore = GameState & GameActions;
 
-const yandexStorage = createJSONStorage(() => ({
-  getItem: async (name: string) => {
-    const yandexData = await loadFromYandex();
-    if (yandexData) {
-      return JSON.stringify(yandexData);
-    }
-    return localStorage.getItem(name);
-  },
-
-  setItem: (name: string, value: string) => {
-    localStorage.setItem(name, value);
-    queueSaveToYandex(JSON.parse(value));
-    return Promise.resolve();
-  },
-
-  removeItem: (name: string) => {
-    localStorage.removeItem(name);
-    saveToYandex({});
-    return Promise.resolve();
-  },
-}));
-
 export const useGameStore = create<GameStore>()(
   persist(
     (set, get) => ({
@@ -120,7 +100,7 @@ export const useGameStore = create<GameStore>()(
       lastSpawnAt: Date.now(),
       soundEnabled: true,
       tutorialStep: 'welcome',
-      language: "ru",
+      language: getLanguage(),
       isPaused: false,
 
       spawnPig: () => {
@@ -420,7 +400,7 @@ export const useGameStore = create<GameStore>()(
       },
 
       resetGame: () => {
-        localStorage.removeItem('piggy-merge-save');
+        localStorage.removeItem(SAVE_KEY);
         window.location.reload();
       },
 
@@ -501,8 +481,7 @@ export const useGameStore = create<GameStore>()(
     }),
 
     {
-      name: "piggy-merge-save",
-      storage: yandexStorage,
+      name: SAVE_KEY,
     }
   )
 );

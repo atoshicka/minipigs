@@ -18,7 +18,6 @@ import catalog from '../public/assets/icon/catalog.png';
 import updates from '../public/assets/icon/updates.png';
 import arrow from '../public/assets/icon/arrow.svg';
 import { usePreloadImages } from "./hooks/usePreloadImages";
-import { getYandexLanguage, notifyGameReady } from "./services/yandexSdk";
 import { translate } from "./services/i18n";
 import { GameCompletedCard } from "./components/Tutorial/GameCompletedCard";
 
@@ -37,7 +36,6 @@ function App() {
   const onShopClosed = useGameStore((state) => state.onShopClosed);
   const onDexOpened = useGameStore((state) => state.onDexOpened);
   const onDexClosed = useGameStore((state) => state.onDexClosed);
-  const setLanguage = useGameStore((state) => state.setLanguage);
   const language = useGameStore((state) => state.language);
   const isGameCompleted = useGameStore((state) => state.isGameCompleted);
   
@@ -54,10 +52,7 @@ function App() {
     if (tutorialStep === "finished" && board.length === 0) {
       spawnPig();
     }
-
-    notifyGameReady();
-    getYandexLanguage().then(setLanguage);
-  }, [board.length, spawnPig, tutorialStep, setLanguage]);
+  }, [board.length, spawnPig, tutorialStep]);
 
   function handleOpenShop() {
     playSound(SOUNDS.click);
