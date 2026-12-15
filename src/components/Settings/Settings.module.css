@@ -112,3 +112,22 @@
   border-color: #664628;
   color: #333;
 }
+
+.footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(102, 70, 40, 0.25);
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+}
+
+.mailLink {
+  color: #664628;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.mailLink:hover {
+  text-decoration: underline;
+}

@@ -5,6 +5,8 @@ import { translate } from "../../services/i18n";
 
 import styles from "./Settings.module.css";
 
+const CONTACT_EMAIL = "atoshica@mail.ru";
+
 interface SettingsModalProps {
   onClose: () => void;
 }
@@ -19,10 +21,13 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
-    <Modal title={translate(language, 'settingsTitle')} onClose={onClose}>
+    <Modal title={translate(language, "settingsTitle")} onClose={onClose}>
       <div className={styles.row}>
-        <span className={styles.rowLabel}>{translate(language, 'soundLabel')}</span>
+        <span className={styles.rowLabel}>{translate(language, "soundLabel")}</span>
         <button
+          type="button"
+          aria-label={translate(language, "soundLabel")}
+          aria-pressed={soundEnabled}
           className={`${styles.toggle} ${soundEnabled ? styles.toggleOn : ""}`}
           onClick={toggleSound}
         >
@@ -32,15 +37,17 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
       <div className={styles.row}>
         <div className={styles.langButtons}>
-          <button 
-            className={`${styles.langButton} ${language === 'ru' ? styles.langButtonActive : ''}`}
-            onClick={() => setLanguage('ru')}
+          <button
+            type="button"
+            className={`${styles.langButton} ${language === "ru" ? styles.langButtonActive : ""}`}
+            onClick={() => setLanguage("ru")}
           >
             Русский
           </button>
           <button
-          className={`${styles.langButton} ${language === 'en' ? styles.langButtonActive : ''}`}
-          onClick={() => setLanguage('en')}
+            type="button"
+            className={`${styles.langButton} ${language === "en" ? styles.langButtonActive : ""}`}
+            onClick={() => setLanguage("en")}
           >
             English
           </button>
@@ -51,24 +58,36 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
       {!confirmingReset ? (
         <button
+          type="button"
           className={styles.dangerButton}
           onClick={() => setConfirmingReset(true)}
         >
-          {translate(language, 'resetButton')}
+          {translate(language, "resetButton")}
         </button>
       ) : (
         <div className={styles.confirmBlock}>
-          <p className={styles.confirmText}>{translate(language, 'resetConfirmText')}</p>
+          <p className={styles.confirmText}>{translate(language, "resetConfirmText")}</p>
           <div className={styles.confirmButtons}>
-            <button className={styles.cancelButton} onClick={() => setConfirmingReset(false)}>
-              {translate(language, 'resetCancel')}
+            <button
+              type="button"
+              className={styles.cancelButton}
+              onClick={() => setConfirmingReset(false)}
+            >
+              {translate(language, "resetCancel")}
             </button>
-            <button className={styles.dangerButton} onClick={resetGame}>
-              {translate(language, 'resetConfirm')}
+            <button type="button" className={styles.dangerButton} onClick={resetGame}>
+              {translate(language, "resetConfirm")}
             </button>
           </div>
         </div>
       )}
+
+      <div className={styles.footer}>
+        <span>{translate(language, "feedbackLabel")} </span>
+        <a href={`mailto:${CONTACT_EMAIL}`} className={styles.mailLink}>
+          {CONTACT_EMAIL}
+        </a>
+      </div>
     </Modal>
   );
 }
